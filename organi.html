@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Organi della Regione Trentino-Alto Adige/Südtirol e delle Province autonome di Trento e Bolzano</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-strong: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Supporting tints harmonized with Briefing palette */
+      --tag-ochre-bg: #f5e6c4;
+      --secondary-tint: #e8f0f2;
+      --secondary-border: #b8cfd6;
+      --pine-tint: #eaf3ef;
+      --pine-border: #b6d4c7;
+      --brick-tint: #f9ecea;
+      --brick-border: #e5bfb9;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #785008;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.45rem + 2.8vw, 3.6rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.06rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.97rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing signature treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 68ch;
+    }
+
+    .lede-prose {
+      max-width: 66ch;
+      margin: var(--space-md) 0 0;
+      color: var(--on-surface);
+    }
+
+    /* Quick-jump index strip */
+    .index-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .index-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .index-link:hover {
+      background: var(--surface-container-high);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+
+    /* Key figures row */
+    .figure-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.4;
+    }
+
+    /* Section typography & rhythm */
+    .dossier-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+      line-height: 1.4;
+    }
+    .prose-col {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Tags and badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tag-ochre {
+      background: var(--tag-ochre-bg);
+      color: var(--tertiary);
+    }
+    .tag-petrol {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .tag-pine {
+      background: var(--pine-tint);
+      color: var(--data-3);
+    }
+    .tag-brick {
+      background: var(--brick-tint);
+      color: var(--data-4);
+    }
+    .tag-stone {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Interactive Architecture Map + Contiguous Detail Panel */
+    .arch-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .arch-canvas-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .arch-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .arch-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .arch-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .arch-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .arch-svg {
+      width: 100%;
+      height: auto;
+      min-width: 540px;
+      display: block;
+    }
+    .svg-tier-bg {
+      fill: var(--surface-container);
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+    .svg-tier-label {
+      font-family: var(--font-label);
+      font-size: 10px;
+      font-weight: 600;
+      fill: var(--on-surface-variant);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .svg-connector {
+      fill: none;
+      stroke: var(--secondary);
+      stroke-width: 1.75;
+    }
+    .svg-connector-dashed {
+      fill: none;
+      stroke: var(--tertiary);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+    }
+    .svg-connector-label {
+      font-family: var(--font-label);
+      font-size: 10px;
+      fill: var(--secondary);
+      font-weight: 600;
+    }
+    .svg-node {
+      cursor: pointer;
+    }
+    .svg-node rect {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-strong);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover rect,
+    .svg-node:focus-visible rect {
+      fill: var(--secondary-tint);
+      stroke: var(--secondary);
+    }
+    .svg-node.is-active rect {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+    .svg-node .node-kicker {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      font-weight: 600;
+      fill: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .svg-node .node-title {
+      font-family: var(--font-headline);
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-node .node-sub {
+      font-family: var(--font-body);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-node.is-active .node-kicker {
+      fill: var(--primary-container);
+    }
+    .svg-node.is-active .node-title {
+      fill: var(--on-primary);
+    }
+    .svg-node.is-active .node-sub {
+      fill: var(--outline-variant);
+    }
+
+    /* Quick button selector below SVG for easy keyboard/touch access */
+    .arch-node-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .chip-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .arch-detail-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .arch-detail-panel h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.4rem;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .detail-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .detail-facts {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .detail-facts li {
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .detail-facts strong {
+      color: var(--on-surface);
+    }
+
+    /* Regional organs 3-card asymmetric grid */
+    .organ-grid-region {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .organ-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .organ-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--section-rule);
+    }
+    .organ-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .organ-art-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .organ-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .organ-list li {
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+    .organ-kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    @container (max-width: 360px) {
+      .organ-kv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .kv-item .kv-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .kv-item .kv-val {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    /* Aside / methodology callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .aside-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .aside-box p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    /* Collapsible details inline */
+    details.inline-detail {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.inline-detail summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    details.inline-detail .detail-body {
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      margin-top: var(--space-xs);
+      font-size: 0.94rem;
+      line-height: 1.58;
+    }
+
+    /* Provincial filter controls + Dual side-by-side comparison */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .search-field {
+      display: grid;
+      gap: var(--space-xs);
+      min-width: 220px;
+      flex: 0 1 280px;
+    }
+    .search-field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .search-field input {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline-strong);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    .province-compare-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .compare-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .compare-block.is-hidden {
+      display: none;
+    }
+    .compare-block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--section-rule);
+    }
+    .compare-block-head h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      margin: 0;
+    }
+    .dual-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .prov-pane {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .prov-pane-tn {
+      border-top: 3px solid var(--data-1);
+    }
+    .prov-pane-bz {
+      border-top: 3px solid var(--data-2);
+    }
+    .prov-pane-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .prov-pane ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+    .common-note {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .empty-filter-state {
+      display: none;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+    }
+    .empty-filter-state.is-visible {
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: start;
+    }
+
+    /* Interactive Scenario Simulator */
+    .scenario-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .scenario-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .scenario-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .scenario-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .scenario-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .scenario-btn .sc-kicker {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .scenario-btn.is-active .sc-kicker {
+      color: var(--primary-container);
+    }
+    .scenario-btn .sc-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+      line-height: 1.35;
+    }
+
+    .scenario-output {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .scenario-output h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.4rem;
+      margin: 0;
+    }
+    .scenario-steps {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .scenario-step {
+      display: grid;
+      grid-template-columns: 2.2rem minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      align-items: start;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Comparative Table (Briefing specification) */
+    .table-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    table.synoptic-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.93rem;
+    }
+    .synoptic-table thead th {
+      text-align: left;
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border-bottom: var(--section-rule);
+    }
+    .synoptic-table tbody td {
+      padding: var(--space-md);
+      vertical-align: top;
+      border-bottom: var(--card-border);
+      line-height: 1.5;
+    }
+    .synoptic-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .synoptic-table tbody tr:hover td {
+      background: var(--background);
+    }
+    .synoptic-table td.dim-col {
+      font-weight: 600;
+      color: var(--secondary);
+      width: 18%;
+    }
+
+    /* 2026 Reform grid */
+    .reform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .reform-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .reform-card .ref-art {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .reform-card h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+    .reform-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+    }
+
+    /* Action buttons */
+    .btn-primary {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-strong);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Sources footer */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+    .sources-footer strong {
+      color: var(--on-surface);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .arch-explorer,
+      .scenario-shell,
+      .dual-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .arch-canvas-card,
+      .arch-detail-panel,
+      .organ-card,
+      .compare-block,
+      .scenario-output {
+        padding: var(--space-md);
+      }
+      .controls-bar {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Statuto Speciale</span>
+          <span class="dossier-meta">D.P.R. 31 agosto 1972, n. 670 · Titolo II · Aggiornato alla l. cost. 18 maggio 2026, n. 2</span>
+        </div>
+        <span class="dossier-meta">Quadro istituzionale</span>
+      </div>
+
+      <h1 class="title">Gli organi della Regione Trentino-Alto Adige/Südtirol e delle Province autonome di Trento e Bolzano</h1>
+
+      <p class="standfirst">
+        Un sistema a tre livelli autonomi legato da un’unione personale: non si elegge un Consiglio regionale distinto, perché il Consiglio regionale coincide con la somma dei due Consigli provinciali di Trento e Bolzano.
+      </p>
+
+      <p class="lede-prose">
+        Il Titolo II dello Statuto speciale (articoli 24–54), integrato dalle disposizioni sulla promulgazione (art. 55), sulle garanzie linguistiche (artt. 56 e 84) e sui ricorsi costituzionali (artt. 97–98), disegna un’architettura asimmetrica. Mentre la Regione opera come ente di raccordo con organi a composizione derivata e presidenza a rotazione linguistica, le due Province autonome dispongono di una propria legge statutaria sulla forma di governo — con regole differenziate per Bolzano a tutela dei gruppi linguistici italiano, tedesco e ladino.
+      </p>
+
+      <nav class="index-nav" aria-label="Indice delle sezioni">
+        <a class="index-link" href="#architettura"><span class="index-num">00</span> Architettura</a>
+        <a class="index-link" href="#regione"><span class="index-num">01</span> Organi della Regione</a>
+        <a class="index-link" href="#province"><span class="index-num">02</span> Organi delle Province autonome</a>
+        <a class="index-link" href="#garanzie"><span class="index-num">03</span> Garanzie e scenari</a>
+        <a class="index-link" href="#sinossi"><span class="index-num">04</span> Sinossi e riforma 2026</a>
+      </nav>
+    </header>
+
+    <!-- KEY FIGURES -->
+    <section aria-label="Dati essenziali dell’assetto istituzionale">
+      <div class="figure-strip">
+        <article class="figure-card">
+          <div class="label">Consiglio regionale</div>
+          <div class="value">70</div>
+          <div class="caption">Membri totali: 35 eletti a Trento + 35 eletti a Bolzano (artt. 25 e 48)</div>
+        </article>
+        <article class="figure-card">
+          <div class="label">Durata della legislatura</div>
+          <div class="value">5 anni</div>
+          <div class="caption">Elezioni provinciali contestuali nella stessa giornata (art. 48)</div>
+        </article>
+        <article class="figure-card">
+          <div class="label">Rotazione presidenza</div>
+          <div class="value">30 mesi</div>
+          <div class="caption">Alternanza linguistica per metà legislatura in Regione e a Bolzano (artt. 30, 48 ter)</div>
+        </article>
+        <article class="figure-card">
+          <div class="label">Promulgazione leggi</div>
+          <div class="value">30 gg</div>
+          <div class="caption">Termine unico dal voto per Presidente regionale e provinciali (art. 55, riforma 2026)</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEZIONE 00: SCHEMA INTERATTIVO -->
+    <section id="architettura" class="dossier-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">00</span>
+            <span class="dossier-meta">Schema dei rapporti istituzionali</span>
+          </div>
+          <span class="dossier-meta">Artt. 24–55</span>
+        </div>
+        <h2 class="section-title">Come si collegano gli organi dei tre enti autonomi</h2>
+        <p class="section-standfirst">
+          I cittadini eleggono direttamente i due Consigli provinciali; da questi deriva l’organo legislativo regionale, mentre le forme di governo provinciali si differenziano per via statutaria.
+        </p>
+      </div>
+
+      <div class="arch-explorer">
+        <div class="arch-canvas-card">
+          <div class="arch-header-row">
+            <h3 class="arch-title">Mappa navigabile degli organi</h3>
+            <span class="arch-hint">Seleziona un organo per vedere i dettagli</span>
+          </div>
+
+          <div class="arch-svg-wrap">
+            <svg class="arch-svg" viewBox="0 0 680 410" role="img" aria-label="Schema dei collegamenti tra organi della Regione Trentino-Alto Adige/Südtirol e delle Province autonome di Trento e Bolzano">
+              <!-- Layer Regione -->
+              <rect class="svg-tier-bg" x="12" y="10" width="656" height="172" rx="4" />
+              <text class="svg-tier-label" x="26" y="30">Livello regionale · Regione Trentino-Alto Adige/Südtirol (Capo I, Artt. 24–46)</text>
+
+              <!-- Layer Province -->
+              <rect class="svg-tier-bg" x="12" y="206" width="318" height="192" rx="4" />
+              <text class="svg-tier-label" x="26" y="226">Provincia autonoma di Trento</text>
+
+              <rect class="svg-tier-bg" x="350" y="206" width="318" height="192" rx="4" />
+              <text class="svg-tier-label" x="364" y="226">Provincia autonoma di Bolzano</text>
+
+              <!-- Connectors -->
+              <!-- TN Consiglio -> Consiglio Regionale -->
+              <path class="svg-connector" d="M 110 242 L 110 194 L 185 194 L 185 112" />
+              <!-- BZ Consiglio -> Consiglio Regionale -->
+              <path class="svg-connector" d="M 448 242 L 448 194 L 245 194 L 245 112" />
+              <text class="svg-connector-label" x="255" y="191">Unione personale (35 + 35 = 70 consiglieri · Art. 25)</text>
+
+              <!-- Consiglio Regionale -> Giunta Regionale -->
+              <path class="svg-connector" d="M 278 80 L 330 80" />
+              <!-- Giunta Regionale <-> Presidente Regione -->
+              <path class="svg-connector" d="M 484 80 L 520 80" />
+
+              <!-- TN Consiglio <-> Presidente/Giunta TN -->
+              <path class="svg-connector-dashed" d="M 172 280 L 210 280" />
+              <path class="svg-connector" d="M 110 314 L 110 332" />
+
+              <!-- BZ Consiglio <-> Presidente/Giunta BZ -->
+              <path class="svg-connector-dashed" d="M 508 280 L 542 280" />
+              <path class="svg-connector" d="M 448 314 L 448 332" />
+
+              <!-- NODES: REGIONE -->
+              <g class="svg-node is-active" id="svg-node-cr" tabindex="0" role="button" aria-label="Consiglio regionale" onclick="selectOrgan('cr')" onkeydown="handleSvgKey(event, 'cr')">
+                <rect x="26" y="46" width="252" height="66" rx="4" />
+                <text class="node-kicker" x="38" y="64">Art. 25 · Legislativo</text>
+                <text class="node-title" x="38" y="83">Consiglio regionale (70)</text>
+                <text class="node-sub" x="38" y="100">Sessioni alternate Trento / Bolzano</text>
+              </g>
+
+              <g class="svg-node" id="svg-node-gr" tabindex="0" role="button" aria-label="Giunta regionale" onclick="selectOrgan('gr')" onkeydown="handleSvgKey(event, 'gr')">
+                <rect x="330" y="46" width="154" height="66" rx="4" />
+                <text class="node-kicker" x="342" y="64">Art. 36 · Esecutivo</text>
+                <text class="node-title" x="342" y="83">Giunta regionale</text>
+                <text class="node-sub" x="342" y="100">2 VP (IT/DE) + Ladini</text>
+              </g>
+
+              <g class="svg-node" id="svg-node-pr" tabindex="0" role="button" aria-label="Presidente della Regione" onclick="selectOrgan('pr')" onkeydown="handleSvgKey(event, 'pr')">
+                <rect x="520" y="46" width="134" height="66" rx="4" />
+                <text class="node-kicker" x="532" y="64">Art. 40 · Vertice</text>
+                <text class="node-title" x="532" y="83">Presidente</text>
+                <text class="node-sub" x="532" y="100">Rappresentanza e deleghe</text>
+              </g>
+
+              <!-- Info bar inside Regione -->
+              <text class="svg-tier-label" x="26" y="142">Presidenza del Consiglio regionale: 30 mesi gruppo italiano, poi 30 mesi gruppo tedesco (o ladino con assenso) · Art. 30</text>
+              <text class="svg-tier-label" x="26" y="160">Lo scioglimento di un Consiglio provinciale non scioglie il Consiglio regionale (Art. 49 bis)</text>
+
+              <!-- NODES: TRENTO -->
+              <g class="svg-node" id="svg-node-cptn" tabindex="0" role="button" aria-label="Consiglio provinciale di Trento" onclick="selectOrgan('cptn')" onkeydown="handleSvgKey(event, 'cptn')">
+                <rect x="26" y="242" width="146" height="72" rx="4" />
+                <text class="node-kicker" x="38" y="260">Art. 48 · Elettivo</text>
+                <text class="node-title" x="38" y="279">Consiglio (35)</text>
+                <text class="node-sub" x="38" y="296">1 seggio Val di Fassa</text>
+              </g>
+
+              <g class="svg-node" id="svg-node-pptn" tabindex="0" role="button" aria-label="Presidente della Provincia di Trento" onclick="selectOrgan('pptn')" onkeydown="handleSvgKey(event, 'pptn')">
+                <rect x="210" y="242" width="106" height="72" rx="4" />
+                <text class="node-kicker" x="220" y="260">Art. 47, 52</text>
+                <text class="node-title" x="220" y="279">Presidente</text>
+                <text class="node-sub" x="220" y="296">Forma gov. TN</text>
+              </g>
+
+              <g class="svg-node" id="svg-node-gptn" tabindex="0" role="button" aria-label="Giunta provinciale di Trento" onclick="selectOrgan('gptn')" onkeydown="handleSvgKey(event, 'gptn')">
+                <rect x="26" y="332" width="290" height="52" rx="4" />
+                <text class="node-kicker" x="38" y="350">Art. 50, 54 · Esecutivo</text>
+                <text class="node-title" x="38" y="369">Giunta provinciale di Trento (1 Vice Presidente)</text>
+              </g>
+
+              <!-- NODES: BOLZANO -->
+              <g class="svg-node" id="svg-node-cpbz" tabindex="0" role="button" aria-label="Consiglio provinciale di Bolzano" onclick="selectOrgan('cpbz')" onkeydown="handleSvgKey(event, 'cpbz')">
+                <rect x="364" y="242" width="144" height="72" rx="4" />
+                <text class="node-kicker" x="376" y="260">Art. 47–48 · Proporz.</text>
+                <text class="node-title" x="376" y="279">Consiglio (35)</text>
+                <text class="node-sub" x="376" y="296">2 VP · Rotazione 30m</text>
+              </g>
+
+              <g class="svg-node" id="svg-node-ppbz" tabindex="0" role="button" aria-label="Presidente della Provincia di Bolzano" onclick="selectOrgan('ppbz')" onkeydown="handleSvgKey(event, 'ppbz')">
+                <rect x="542" y="242" width="112" height="72" rx="4" />
+                <text class="node-kicker" x="552" y="260">Art. 47, 52</text>
+                <text class="node-title" x="552" y="279">Presidente</text>
+                <text class="node-sub" x="552" y="296">Diretto solo 2/3</text>
+              </g>
+
+              <g class="svg-node" id="svg-node-gpbz" tabindex="0" role="button" aria-label="Giunta provinciale di Bolzano" onclick="selectOrgan('gpbz')" onkeydown="handleSvgKey(event, 'gpbz')">
+                <rect x="364" y="332" width="290" height="52" rx="4" />
+                <text class="node-kicker" x="376" y="350">Art. 50, 54 · Esecutivo</text>
+                <text class="node-title" x="376" y="369">Giunta di Bolzano (2 o 3 VP · Quote ling.)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="arch-node-buttons" aria-label="Selezione rapida organo">
+            <button type="button" class="chip-btn is-active" id="chip-cr" onclick="selectOrgan('cr')">Consiglio reg.</button>
+            <button type="button" class="chip-btn" id="chip-gr" onclick="selectOrgan('gr')">Giunta reg.</button>
+            <button type="button" class="chip-btn" id="chip-pr" onclick="selectOrgan('pr')">Presidente Reg.</button>
+            <button type="button" class="chip-btn" id="chip-cptn" onclick="selectOrgan('cptn')">Consiglio TN</button>
+            <button type="button" class="chip-btn" id="chip-gptn" onclick="selectOrgan('gptn')">Giunta TN</button>
+            <button type="button" class="chip-btn" id="chip-pptn" onclick="selectOrgan('pptn')">Presidente TN</button>
+            <button type="button" class="chip-btn" id="chip-cpbz" onclick="selectOrgan('cpbz')">Consiglio BZ</button>
+            <button type="button" class="chip-btn" id="chip-gpbz" onclick="selectOrgan('gpbz')">Giunta BZ</button>
+            <button type="button" class="chip-btn" id="chip-ppbz" onclick="selectOrgan('ppbz')">Presidente BZ</button>
+          </div>
+        </div>
+
+        <aside class="arch-detail-panel" id="arch-detail-panel" aria-live="polite">
+          <div class="detail-meta-row">
+            <span class="tag tag-petrol" id="detail-level">Livello regionale</span>
+            <span class="tag tag-ochre" id="detail-articles">Artt. 25–35, 84</span>
+          </div>
+          <h3 id="detail-title">Consiglio regionale</h3>
+          <p id="detail-summary" style="margin: 0; font-size: 0.96rem;">
+            Organo legislativo della Regione Trentino-Alto Adige/Südtirol, privo di elezione propria: è composto dai 35 consiglieri provinciali di Trento e dai 35 di Bolzano.
+          </p>
+          <ul class="detail-facts" id="detail-facts">
+            <li><strong>Composizione e durata:</strong> 70 membri in carica 5 anni; rappresenta l’intera regione senza vincolo di mandato, con insindacabilità per opinioni e voti espressi (art. 28).</li>
+            <li><strong>Sede e sessioni:</strong> attività ripartita in due sessioni di eguale durata tenute alternativamente a Trento e a Bolzano, più eventuali sessioni straordinarie per ladini, mocheni e cimbri (art. 27).</li>
+            <li><strong>Presidenza a rotazione:</strong> presidente e 2 vice presidenti restano in carica 30 mesi; nei primi 30 mesi il presidente è del gruppo italiano, nei secondi 30 del gruppo tedesco (o ladino con assenso della maggioranza del rispettivo gruppo). I vice appartengono a gruppi diversi (art. 30).</li>
+            <li><strong>Bilancio qualificato:</strong> l’approvazione dei bilanci regionali richiede la maggioranza favorevole dei consiglieri sia di Trento sia di Bolzano (art. 84).</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEZIONE 01: GLI ORGANI DELLA REGIONE -->
+    <section id="regione" class="dossier-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">01</span>
+            <span class="dossier-meta">Regione Trentino-Alto Adige/Südtirol</span>
+          </div>
+          <span class="dossier-meta">Titolo II · Capo I · Artt. 24–46</span>
+        </div>
+        <h2 class="section-title">Gli organi della Regione: derivazione provinciale ed equilibrio linguistico</h2>
+        <p class="section-standfirst">
+          L’articolo 24 individua tre organi regionali — Consiglio regionale, Giunta regionale e Presidente della Regione — modellati per garantire la pari rappresentanza territoriale e linguistica.
+        </p>
+      </div>
+
+      <div class="organ-grid-region">
+        <!-- Consiglio regionale -->
+        <article class="organ-card">
+          <div class="organ-card-head">
+            <h3 class="organ-card-title">Consiglio regionale</h3>
+            <span class="organ-art-badge">Artt. 25–35</span>
+          </div>
+          <div class="organ-kv-grid">
+            <div class="kv-item">
+              <div class="kv-label">Componenti</div>
+              <div class="kv-val">70 (35 TN + 35 BZ)</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Presidenza</div>
+              <div class="kv-val">Rotazione 30 + 30 mesi</div>
+            </div>
+          </div>
+          <ul class="organ-list">
+            <li><strong>Formazione indiretta:</strong> non esistono elezioni regionali autonome; il Consiglio è costituito dai membri dei due Consigli provinciali (art. 25) e si riunisce entro 20 giorni dalla proclamazione degli eletti (art. 27).</li>
+            <li><strong>Incompatibilità:</strong> l’ufficio di consigliere regionale e provinciale è incompatibile con quello di parlamentare nazionale, membro di un altro consiglio regionale o parlamentare europeo (art. 28).</li>
+            <li><strong>Regolamento e gruppi:</strong> approvato a maggioranza assoluta, disciplina l’attività consiliare e i criteri di appartenenza ai gruppi linguistici (art. 31).</li>
+            <li><strong>Convocazione e funzioni:</strong> sessione ordinaria nella prima settimana di ogni semestre; straordinaria su richiesta della Giunta, del Presidente o di almeno 1/5 dei consiglieri (art. 34). Esercita la potestà legislativa regionale (art. 26) e può formulare voti e progetti per le Camere su materie nazionali d’interesse regionale (art. 35).</li>
+            <li><strong>Revoca dei vertici e scioglimento:</strong> presidente e vice presidenti possono essere revocati a maggioranza assoluta (art. 32). Lo scioglimento (art. 33) segue le gravi cause dell’art. 49 bis e comporta nuove elezioni provinciali entro 3 mesi.</li>
+          </ul>
+          <details class="inline-detail">
+            <summary>Requisiti di residenza per il voto (art. 25, riforma 2026)</summary>
+            <div class="detail-body">
+              Con la l. cost. 18 maggio 2026, n. 2, l’elettorato attivo nella provincia di Bolzano richiede la residenza ininterrotta nel territorio regionale per <strong>2 anni</strong>, mentre nella provincia di Trento richiede la residenza ininterrotta nel territorio provinciale per <strong>1 anno</strong>. L’elettore è iscritto nel comune della provincia dove ha maturato il maggior periodo nel biennio (o di ultima residenza in caso di parità), con iscrizione immediata in caso di “residenza storica” pregressa; durante la maturazione del biennio vota nel comune di precedente residenza.
+            </div>
+          </details>
+        </article>
+
+        <!-- Giunta regionale -->
+        <article class="organ-card">
+          <div class="organ-card-head">
+            <h3 class="organ-card-title">Giunta regionale</h3>
+            <span class="organ-art-badge">Artt. 36–39, 44–46</span>
+          </div>
+          <div class="organ-kv-grid">
+            <div class="kv-item">
+              <div class="kv-label">Elezione</div>
+              <div class="kv-val">Scrutinio segreto, magg. ass.</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Vice presidenti</div>
+              <div class="kv-val">2 (1 italiano, 1 tedesco)</div>
+            </div>
+          </div>
+          <ul class="organ-list">
+            <li><strong>Composizione linguistica:</strong> comprende il Presidente della Regione, due vice presidenti (uno di lingua italiana e uno di lingua tedesca) e assessori effettivi e supplenti eletti dal Consiglio nel proprio seno (art. 36).</li>
+            <li><strong>Proporzionale e tutela ladina:</strong> la composizione si adegua alla consistenza dei gruppi linguistici in Consiglio; al gruppo linguistico ladino è <strong>garantita la rappresentanza</strong> nella Giunta anche in deroga al criterio proporzionale (art. 36).</li>
+            <li><strong>Funzioni esecutive (art. 44):</strong> delibera i regolamenti di esecuzione delle leggi regionali, svolge l’attività amministrativa regionale, amministra il patrimonio e controlla le aziende speciali regionali, adotta in caso d’urgenza atti consiliari da sottoporre a ratifica nella prima seduta successiva.</li>
+            <li><strong>Consultazione e deleghe:</strong> deve essere consultata su servizi nazionali di comunicazione e trasporti di particolare interesse regionale (art. 45); può ricevere deleghe amministrative dal Consiglio, esclusa l’emanazione di leggi (art. 46).</li>
+            <li><strong>Continuità e revoca:</strong> resta in carica per ordinaria amministrazione dopo la scadenza del Consiglio; i membri appartenenti a un Consiglio provinciale disciolto restano in ufficio fino alle nuove elezioni provinciali (art. 37).</li>
+          </ul>
+        </article>
+
+        <!-- Presidente della Regione -->
+        <article class="organ-card">
+          <div class="organ-card-head">
+            <h3 class="organ-card-title">Presidente della Regione</h3>
+            <span class="organ-art-badge">Artt. 40–43, 55, 98</span>
+          </div>
+          <div class="organ-kv-grid">
+            <div class="kv-item">
+              <div class="kv-label">Nomina</div>
+              <div class="kv-val">Eletto dal Consiglio regionale</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Sostituzione</div>
+              <div class="kv-val">Scelta tra i 2 Vice Presidenti</div>
+            </div>
+          </div>
+          <ul class="organ-list">
+            <li><strong>Rappresentanza e rapporti con lo Stato:</strong> rappresenta la Regione e partecipa alle sedute del Consiglio dei ministri quando si trattano questioni di interesse regionale (art. 40).</li>
+            <li><strong>Funzioni delegate:</strong> dirige le funzioni amministrative delegate dallo Stato alla Regione conformandosi alle istruzioni del Governo (art. 41).</li>
+            <li><strong>Direzione dell’esecutivo:</strong> ripartisce gli affari tra i singoli assessori effettivi con decreto pubblicato nel Bollettino ufficiale (art. 42) e designa quale dei due vice presidenti lo sostituisca in caso di assenza o impedimento (art. 36).</li>
+            <li><strong>Atti normativi:</strong> emana con proprio decreto i regolamenti deliberati dalla Giunta (art. 43) e promulga le leggi regionali entro <strong>30 giorni</strong> dall’approvazione (art. 55, sostituito dalla l. cost. 2/2026).</li>
+            <li><strong>Tutela davanti alla Corte costituzionale:</strong> previa delibera della Giunta, impugna leggi e atti aventi forza di legge dello Stato per violazione dello Statuto o del principio di tutela delle minoranze tedesca e ladina, e propone ricorsi per regolamento di competenza (art. 98).</li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="aside-box">
+        <h3 class="aside-box-title">Nota sul decentramento amministrativo regionale (art. 18)</h3>
+        <p>
+          La Regione esercita normalmente le funzioni amministrative delegandole alle Province, ai Comuni e ad altri enti locali o avvalendosi dei loro uffici; la delega alle Province è obbligatoria nella materia dei servizi antincendi. Ciò spiega perché l’apparato amministrativo regionale diretto sia snello rispetto a quello delle due Province autonome.
+        </p>
+      </aside>
+    </section>
+
+    <!-- SEZIONE 02: GLI ORGANI DELLE PROVINCE AUTONOME -->
+    <section id="province" class="dossier-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">02</span>
+            <span class="dossier-meta">Province autonome di Trento e di Bolzano</span>
+          </div>
+          <span class="dossier-meta">Titolo II · Capo II · Artt. 47–54</span>
+        </div>
+        <h2 class="section-title">Gli organi delle Province autonome: regole comuni e asimmetrie tra Trento e Bolzano</h2>
+        <p class="section-standfirst">
+          Entrambe le Province hanno Consiglio provinciale, Giunta provinciale e Presidente della Provincia, ma la legge statutaria e la composizione degli organi a Bolzano rispondono a vincoli rigorosi di proporzionalità linguistica.
+        </p>
+      </div>
+
+      <div class="controls-bar" role="region" aria-label="Filtri per il confronto tra Trento e Bolzano">
+        <div>
+          <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Filtra per organo o materia</div>
+          <div class="filter-group" role="group" aria-label="Categorie provinciali">
+            <button type="button" class="chip-btn is-active" id="filter-all" onclick="setProvinceFilter('all')">Tutti gli aspetti</button>
+            <button type="button" class="chip-btn" id="filter-gov" onclick="setProvinceFilter('gov')">Forma di governo</button>
+            <button type="button" class="chip-btn" id="filter-consiglio" onclick="setProvinceFilter('consiglio')">Consiglio provinciale</button>
+            <button type="button" class="chip-btn" id="filter-giunta" onclick="setProvinceFilter('giunta')">Giunta provinciale</button>
+            <button type="button" class="chip-btn" id="filter-presidente" onclick="setProvinceFilter('presidente')">Presidente e funzioni</button>
+          </div>
+        </div>
+        <div class="search-field">
+          <label for="prov-search">Cerca nel confronto (es. ladino, 2/3, fauna)</label>
+          <input type="search" id="prov-search" placeholder="Filtra per parola chiave o articolo…" oninput="setProvinceSearch(this.value)">
+        </div>
+      </div>
+
+      <div class="province-compare-list" id="province-compare-list">
+        <!-- BLOCCO 1: Forma di governo -->
+        <article class="compare-block" data-category="gov">
+          <div class="compare-block-head">
+            <h3>Forma di governo e legge statutaria provinciale</h3>
+            <span class="tag tag-petrol">Art. 47 · Riforma 2001 e 2026</span>
+          </div>
+          <div class="common-note">
+            <strong>Regola comune:</strong> ciascuna Provincia adotta con legge provinciale a <strong>maggioranza assoluta</strong> la propria forma di governo: modalità di elezione di Consiglio, Presidente e assessori, rapporti tra organi, mozione motivata di sfiducia, ineleggibilità/incompatibilità, iniziativa popolare, referendum (abrogativo, propositivo, consultivo) e promozione dell’equilibrio di genere. Il Governo può impugnare la legge entro 30 giorni; è previsto il referendum confermativo provinciale entro 3 mesi (richiesto da 1/50 degli elettori o 1/5 dei consiglieri, oppure da 1/15 degli elettori se la legge è stata approvata con i 2/3).
+          </div>
+          <div class="dual-cols">
+            <div class="prov-pane prov-pane-tn">
+              <div class="prov-pane-title">
+                <span>Provincia autonoma di Trento</span>
+                <span class="tag tag-petrol">Sistema flessibile</span>
+              </div>
+              <ul>
+                <li>Non è vincolata al sistema proporzionale né alla soglia dei due terzi per l’elezione diretta del Presidente: la legge statutaria è approvata a <strong>maggioranza assoluta</strong> del Consiglio.</li>
+                <li>Se il Presidente è eletto a suffragio universale e diretto, le dimissioni contestuali della maggioranza dei consiglieri sciolgono il Consiglio e comportano l’elezione contestuale di nuovo Consiglio e nuovo Presidente.</li>
+              </ul>
+            </div>
+            <div class="prov-pane prov-pane-bz">
+              <div class="prov-pane-title">
+                <span>Provincia autonoma di Bolzano</span>
+                <span class="tag tag-ochre">Vincolo proporzionale e soglia 2/3</span>
+              </div>
+              <ul>
+                <li>Il Consiglio provinciale deve essere eletto obbligatoriamente con <strong>sistema proporzionale</strong> (art. 47, comma 3).</li>
+                <li>Per introdurre l’elezione del Presidente della Provincia a suffragio universale e diretto occorre una legge approvata con la <strong>maggioranza dei due terzi</strong> dei componenti il Consiglio (norma aggiornata dalla l. cost. 2/2026).</li>
+                <li>Se il Presidente è eletto dal Consiglio, lo scioglimento scatta per impossibilità di formare una maggioranza entro 90 giorni dalle elezioni o dalle dimissioni del Presidente.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- BLOCCO 2: Consiglio provinciale -->
+        <article class="compare-block" data-category="consiglio">
+          <div class="compare-block-head">
+            <h3>Consiglio provinciale: elezione, composizione e presidenza</h3>
+            <span class="tag tag-petrol">Artt. 48–49 bis</span>
+          </div>
+          <div class="common-note">
+            <strong>Regole comuni:</strong> entrambi i Consigli contano <strong>35 consiglieri</strong> eletti a suffragio universale, diretto e segreto nella <strong>medesima giornata</strong> per un quinquennio. Se un Consiglio è rinnovato anticipatamente, resta in carica solo fino alla scadenza dell’altro (per mantenere sincronizzato il Consiglio regionale). Prima riunione entro 20 giorni; i consiglieri giurano fedeltà alla Costituzione e godono di insindacabilità (art. 48 bis).
+          </div>
+          <div class="dual-cols">
+            <div class="prov-pane prov-pane-tn">
+              <div class="prov-pane-title">
+                <span>Consiglio provinciale di Trento</span>
+                <span class="tag tag-petrol">1 Vice Presidente</span>
+              </div>
+              <ul>
+                <li><strong>Ufficio di presidenza:</strong> elegge un presidente, <strong>un solo vice presidente</strong> e i segretari (art. 48 ter, comma 1), senza rotazione linguistica obbligatoria.</li>
+                <li><strong>Rappresentanza ladina:</strong> <strong>1 seggio</strong> è assegnato al territorio dei comuni ladino-dolomitici della Val di Fassa (Moena, Soraga, Vigo di Fassa, Pozza di Fassa, Mazzin, Campitello di Fassa e Canazei — art. 48, comma 3).</li>
+                <li><strong>Commissione in caso di scioglimento (art. 49 bis):</strong> 3 membri eleggibili al Consiglio, senza quote linguistiche predeterminate.</li>
+              </ul>
+            </div>
+            <div class="prov-pane prov-pane-bz">
+              <div class="prov-pane-title">
+                <span>Consiglio provinciale di Bolzano</span>
+                <span class="tag tag-ochre">2 Vice Presidenti · Rotazione</span>
+              </div>
+              <ul>
+                <li><strong>Ufficio di presidenza a rotazione:</strong> elegge il presidente, <strong>due vice presidenti</strong> (di gruppi linguistici diversi dal presidente) e i segretari. Primi 30 mesi: presidente del gruppo tedesco; secondi 30 mesi: gruppo italiano (o ladino con assenso della maggioranza del rispettivo gruppo — art. 48 ter).</li>
+                <li><strong>Rappresentanza ladina:</strong> la legge elettorale garantisce la rappresentanza del gruppo linguistico ladino (art. 48, comma 2).</li>
+                <li><strong>Commissione in caso di scioglimento (art. 49 bis):</strong> 3 membri adeguati alla consistenza dei gruppi linguistici della popolazione provinciale.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- BLOCCO 3: Giunta provinciale -->
+        <article class="compare-block" data-category="giunta">
+          <div class="compare-block-head">
+            <h3>Giunta provinciale: struttura, quote linguistiche e funzioni</h3>
+            <span class="tag tag-petrol">Artt. 50–51, 54</span>
+          </div>
+          <div class="common-note">
+            <strong>Funzioni esecutive comuni (art. 54):</strong> deliberazione dei regolamenti di esecuzione delle leggi provinciali e dei regolamenti sulle materie provinciali; attività amministrativa provinciale; amministrazione del patrimonio e controllo sulle aziende speciali; vigilanza e tutela sugli enti locali e IPAB (con potere di scioglimento e nomina di commissari, salvi i poteri statali per ordine pubblico e comuni sopra 20.000 abitanti); adozione in urgenza di provvedimenti consiliari da ratificare alla prima seduta successiva.
+          </div>
+          <div class="dual-cols">
+            <div class="prov-pane prov-pane-tn">
+              <div class="prov-pane-title">
+                <span>Giunta provinciale di Trento</span>
+                <span class="tag tag-petrol">Struttura ordinaria</span>
+              </div>
+              <ul>
+                <li><strong>Composizione (art. 50):</strong> Presidente della Provincia, <strong>un vice presidente</strong> e assessori, secondo le regole della legge statutaria provinciale sulla forma di governo.</li>
+                <li><strong>Nessuna riserva proporzionale di gruppo:</strong> non si applicano le regole di composizione linguistica né i limiti sulla nomina di assessori esterni previsti per Bolzano.</li>
+              </ul>
+            </div>
+            <div class="prov-pane prov-pane-bz">
+              <div class="prov-pane-title">
+                <span>Giunta provinciale di Bolzano</span>
+                <span class="tag tag-ochre">2 o 3 VP · Proporzionale</span>
+              </div>
+              <ul>
+                <li><strong>Vice presidenti (art. 50):</strong> composta dal Presidente, da <strong>2 o 3 vice presidenti</strong> (1 tedesco, 1 italiano e un 3° ladino quando un assessore appartiene al gruppo ladino) e dagli assessori.</li>
+                <li><strong>Adeguamento linguistico (riforma 2026):</strong> segue la consistenza dei gruppi linguistici in Consiglio; il Consiglio può tuttavia deliberare a maggioranza assoluta l’adeguamento, totale o parziale, all’<strong>ultimo censimento linguistico</strong>.</li>
+                <li><strong>Assessori esterni e ladini:</strong> esterni eleggibili dal Consiglio con i <strong>2/3</strong> e consenso dei consiglieri di maggioranza del relativo gruppo; rappresentanza ladina ammessa anche in deroga alla proporzionale (se vi è un solo consigliere ladino eletto in Giunta, decade da Presidente/VP del Consiglio).</li>
+                <li><strong>Commissari comunali (art. 54, n. 5):</strong> vanno scelti nel gruppo linguistico che ha la maggioranza nell’organo più rappresentativo dell’ente.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- BLOCCO 4: Presidente della Provincia -->
+        <article class="compare-block" data-category="presidente">
+          <div class="compare-block-head">
+            <h3>Presidente della Provincia: poteri, pubblica sicurezza e responsabilità</h3>
+            <span class="tag tag-petrol">Artt. 20–22, 50, 52–53, 55, 98</span>
+          </div>
+          <div class="dual-cols">
+            <div class="prov-pane prov-pane-tn">
+              <div class="prov-pane-title">
+                <span>Competenze identiche per entrambi i Presidenti</span>
+                <span class="tag tag-stone">Artt. 20, 52, 53, 55</span>
+              </div>
+              <ul>
+                <li><strong>Rappresentanza e Governo (art. 52):</strong> rappresenta la Provincia, ripartisce gli affari tra gli assessori effettivi con decreto, partecipa al Consiglio dei ministri per questioni provinciali.</li>
+                <li><strong>Potere normativo:</strong> emana i regolamenti della Giunta (art. 53) e promulga le leggi provinciali entro <strong>30 giorni</strong> dall’approvazione (art. 55, riforma 2026).</li>
+                <li><strong>Sicurezza e igiene (artt. 20–22, 52):</strong> adotta ordinanze contingibili e urgenti su due o più comuni; esercita i poteri di pubblica sicurezza su esercizi pubblici, industrie pericolose e, dal 2026, sulla <strong>gestione della fauna selvatica</strong> (escluse armi, munizioni e relativi titoli/sanzioni).</li>
+              </ul>
+            </div>
+            <div class="prov-pane prov-pane-bz">
+              <div class="prov-pane-title">
+                <span>Rapporto fiduciario e cessazione</span>
+                <span class="tag tag-pine">Art. 50, comma 4 · Art. 49 bis</span>
+              </div>
+              <ul>
+                <li><strong>Effetto sull’intero esecutivo e Consiglio:</strong> se il Presidente è eletto a suffragio universale e diretto, la sfiducia motivata, la rimozione o le dimissioni comportano automaticamente le dimissioni della Giunta e lo scioglimento del Consiglio (art. 50, comma 4).</li>
+                <li><strong>Rimozione statale (art. 49 bis):</strong> il Presidente eletto direttamente può essere rimosso con decreto motivato del Presidente della Repubblica (previa delibera CdM e parere bicamerale) per atti contrari alla Costituzione, reiterate violazioni gravi di legge o sicurezza nazionale.</li>
+                <li><strong>Ricorsi costituzionali (art. 98):</strong> propone ricorso alla Corte costituzionale contro leggi statali lesive dello Statuto o della tutela delle minoranze tedesca e ladina.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-filter-state" id="prov-empty-state">
+        <strong>Nessun riscontro per i filtri selezionati.</strong>
+        <span>Prova a rimuovere la parola chiave o a selezionare “Tutti gli aspetti” per visualizzare nuovamente l’intero confronto provinciale.</span>
+        <button type="button" class="btn-secondary" onclick="resetProvinceFilters()">Ripristina filtri</button>
+      </div>
+    </section>
+
+    <!-- SEZIONE 03: GARANZIE LINGUISTICHE E SIMULATORE PROCEDURALE -->
+    <section id="garanzie" class="dossier-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">03</span>
+            <span class="dossier-meta">Meccanismi speciali e controllo costituzionale</span>
+          </div>
+          <span class="dossier-meta">Artt. 47, 49 bis, 50, 56, 84, 97–98</span>
+        </div>
+        <h2 class="section-title">Garanzie linguistiche, voto sui bilanci e snodi critici di legislatura</h2>
+        <p class="section-standfirst">
+          Lo Statuto affianca agli organi ordinari procedure speciali per impedire che una maggioranza consiliare comprima i gruppi linguistici o blocchi l’approvazione dei bilanci.
+        </p>
+      </div>
+
+      <div class="scenario-shell">
+        <div class="scenario-list" role="listbox" aria-label="Scenari procedurali dello Statuto">
+          <button type="button" class="scenario-btn is-active" id="sc-btn-0" onclick="selectScenario(0)">
+            <span class="sc-kicker">Art. 56 · Tutela parità</span>
+            <span class="sc-name">Una proposta di legge è ritenuta lesiva di un gruppo linguistico</span>
+          </button>
+          <button type="button" class="scenario-btn" id="sc-btn-1" onclick="selectScenario(1)">
+            <span class="sc-kicker">Art. 84 · Bilanci</span>
+            <span class="sc-name">Manca l’accordo su singoli capitoli di bilancio in Regione o a Bolzano</span>
+          </button>
+          <button type="button" class="scenario-btn" id="sc-btn-2" onclick="selectScenario(2)">
+            <span class="sc-kicker">Art. 49 bis · Art. 33</span>
+            <span class="sc-name">Viene sciolto anticipatamente uno dei due Consigli provinciali</span>
+          </button>
+          <button type="button" class="scenario-btn" id="sc-btn-3" onclick="selectScenario(3)">
+            <span class="sc-kicker">Artt. 47 e 50 · Sfiducia</span>
+            <span class="sc-name">Si dimette o viene sfiduciato un Presidente provinciale eletto direttamente</span>
+          </button>
+          <button type="button" class="scenario-btn" id="sc-btn-4" onclick="selectScenario(4)">
+            <span class="sc-kicker">Art. 47, c. 3 · Bolzano</span>
+            <span class="sc-name">Bolzano vuole introdurre l’elezione diretta del Presidente della Provincia</span>
+          </button>
+          <button type="button" class="scenario-btn" id="sc-btn-5" onclick="selectScenario(5)">
+            <span class="sc-kicker">Artt. 97–98 · Corte cost.</span>
+            <span class="sc-name">Regione o Province contestano una legge statale o di un altro ente</span>
+          </button>
+        </div>
+
+        <article class="scenario-output" id="scenario-output" aria-live="polite">
+          <div class="detail-meta-row">
+            <span class="tag tag-ochre" id="sc-articles">Art. 56 Statuto</span>
+            <span class="tag tag-petrol" id="sc-scope">Consiglio regionale e Consiglio di Bolzano</span>
+          </div>
+          <h3 id="sc-title">Voto per gruppi linguistici e ricorso alla Corte costituzionale</h3>
+          <p id="sc-summary" style="margin: 0; font-size: 0.96rem;">
+            Quando una proposta di legge è considerata lesiva della parità dei diritti o delle caratteristiche etniche e culturali di un gruppo linguistico, scatta una doppia tutela consiliare e giurisdizionale.
+          </p>
+          <div class="scenario-steps" id="sc-steps">
+            <div class="scenario-step">
+              <span class="step-badge">01</span>
+              <div><strong>Richiesta di voto separato:</strong> la maggioranza dei consiglieri di un gruppo linguistico nel Consiglio regionale o nel Consiglio provinciale di Bolzano può chiedere che si voti per gruppi linguistici.</div>
+            </div>
+            <div class="scenario-step">
+              <span class="step-badge">02</span>
+              <div><strong>Condizione per l’impugnazione:</strong> se la richiesta di votazione separata è respinta, oppure se la legge è comunque approvata nonostante il voto contrario dei <strong>2/3</strong> dei componenti del gruppo richiedente, il gruppo può agire in giudizio.</div>
+            </div>
+            <div class="scenario-step">
+              <span class="step-badge">03</span>
+              <div><strong>Ricorso entro 30 giorni:</strong> la maggioranza del gruppo linguistico interessato impugna la legge davanti alla Corte costituzionale entro 30 giorni dalla pubblicazione. Il ricorso non ha effetto sospensivo.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEZIONE 04: SINOSSI COMPARATIVA E NOVITÀ 2026 -->
+    <section id="sinossi" class="dossier-section">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">04</span>
+            <span class="dossier-meta">Quadro sinottico e aggiornamenti costituzionali</span>
+          </div>
+          <span class="dossier-meta">Confronto finale</span>
+        </div>
+        <h2 class="section-title">Tabella comparativa degli organi nei tre livelli</h2>
+        <p class="section-standfirst">
+          Una vista d’insieme per confrontare a colpo d’occhio composizione, elezione, durata, rotazione linguistica ed effetti dello scioglimento.
+        </p>
+      </div>
+
+      <div class="table-card">
+        <table class="synoptic-table">
+          <thead>
+            <tr>
+              <th>Dimensione</th>
+              <th>Regione Trentino-Alto Adige/Südtirol</th>
+              <th>Provincia autonoma di Trento</th>
+              <th>Provincia autonoma di Bolzano</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="dim-col">Assemblea legislativa</td>
+              <td><strong>Consiglio regionale</strong> (70 membri: somma dei 2 Consigli provinciali; art. 25). Sessioni alternate Trento/Bolzano (art. 27).</td>
+              <td><strong>Consiglio provinciale</strong> (35 consiglieri eletti a suffragio universale, 1 seggio riservato ai comuni ladini di Fassa; art. 48).</td>
+              <td><strong>Consiglio provinciale</strong> (35 consiglieri eletti con sistema <strong>proporzionale</strong> obbligatorio, rappresentanza ladina garantita; artt. 47–48).</td>
+            </tr>
+            <tr>
+              <td class="dim-col">Presidenza dell’Assemblea</td>
+              <td>Presidente + <strong>2 vice presidenti</strong>; rotazione ogni <strong>30 mesi</strong> (italiano poi tedesco, o ladino con assenso; art. 30).</td>
+              <td>Presidente + <strong>1 vice presidente</strong> e segretari (art. 48 ter, comma 1).</td>
+              <td>Presidente + <strong>2 vice presidenti</strong>; rotazione ogni <strong>30 mesi</strong> (tedesco poi italiano, o ladino con assenso; art. 48 ter, commi 2–3).</td>
+            </tr>
+            <tr>
+              <td class="dim-col">Organo esecutivo</td>
+              <td><strong>Giunta regionale</strong>: Presidente, <strong>2 vice presidenti</strong> (1 IT, 1 DE), assessori effettivi e supplenti. Rappresentanza ladina garantita (art. 36).</td>
+              <td><strong>Giunta provinciale</strong>: Presidente, <strong>1 vice presidente</strong> e assessori secondo la legge statutaria (artt. 47, 50).</td>
+              <td><strong>Giunta provinciale</strong>: Presidente, <strong>2 o 3 vice presidenti</strong> (3 se presente assessore ladino) e assessori proporzionali ai gruppi in Consiglio o all’ultimo censimento (art. 50).</td>
+            </tr>
+            <tr>
+              <td class="dim-col">Vertice esecutivo</td>
+              <td><strong>Presidente della Regione</strong>, eletto dal Consiglio regionale a scrutinio segreto e maggioranza assoluta (art. 36).</td>
+              <td><strong>Presidente della Provincia</strong>, disciplinato dalla legge statutaria a maggioranza assoluta (art. 47).</td>
+              <td><strong>Presidente della Provincia</strong>; eventuale elezione diretta solo con legge approvata dai <strong>2/3</strong> del Consiglio (art. 47, comma 3).</td>
+            </tr>
+            <tr>
+              <td class="dim-col">Promulgazione leggi</td>
+              <td>Entro <strong>30 giorni</strong> dall’approvazione (art. 55).</td>
+              <td>Entro <strong>30 giorni</strong> dall’approvazione (art. 55).</td>
+              <td>Entro <strong>30 giorni</strong> dall’approvazione (art. 55).</td>
+            </tr>
+            <tr>
+              <td class="dim-col">Scioglimento anticipato</td>
+              <td>Solo per cause dell’art. 49 bis c. 1–2; comporta nuove elezioni provinciali entro 3 mesi (art. 33).</td>
+              <td>Non scioglie il Consiglio regionale; il nuovo Consiglio dura sino alla scadenza del quinquennio di Bolzano (artt. 48, 49 bis).</td>
+              <td>Non scioglie il Consiglio regionale; commissione straordinaria proporzionata ai gruppi linguistici (artt. 48, 49 bis).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3 style="font-family: var(--font-headline); font-weight: 600; font-size: 1.45rem; margin: 0 0 var(--space-md);">
+          Cosa cambia con la legge costituzionale 18 maggio 2026, n. 2 sugli organi
+        </h3>
+        <div class="reform-grid">
+          <article class="reform-card">
+            <span class="ref-art">Art. 20, comma 1</span>
+            <h4>Pubblica sicurezza e fauna selvatica</h4>
+            <p>Ai Presidenti delle Province autonome sono attribuite le funzioni di autorità di pubblica sicurezza anche sulla gestione della fauna selvatica (art. 8, n. 29-bis), escluse armi, munizioni e relativi titoli e sanzioni.</p>
+          </article>
+          <article class="reform-card">
+            <span class="ref-art">Art. 25, comma 2</span>
+            <h4>Requisiti di residenza elettorale</h4>
+            <p>Per l’elettorato attivo, 2 anni di residenza ininterrotta nella regione per votare a Bolzano e 1 anno nella provincia per votare a Trento, con tutela della residenza storica e voto nel comune precedente durante la maturazione.</p>
+          </article>
+          <article class="reform-card">
+            <span class="ref-art">Art. 47 e Art. 50</span>
+            <h4>Bolzano: elezione diretta e censimento</h4>
+            <p>L’eventuale elezione diretta del Presidente di Bolzano richiede i 2/3 del Consiglio; il Consiglio di Bolzano può inoltre deliberare a maggioranza assoluta che la Giunta si adegui all’ultimo censimento linguistico.</p>
+          </article>
+          <article class="reform-card">
+            <span class="ref-art">Art. 55 e Art. 98</span>
+            <h4>Promulgazione in 30 giorni e tutela minoranze</h4>
+            <p>Uniformato a 30 giorni dall’approvazione il termine per la promulgazione delle leggi regionali e provinciali. L’art. 98 estende i ricorsi contro leggi statali alla violazione della tutela tedesca e ladina.</p>
+          </article>
+        </div>
+      </div>
+
+      <footer class="sources-footer">
+        <div><strong>Fonte normativa:</strong> Decreto del Presidente della Repubblica 31 agosto 1972, n. 670 — Testo unico delle leggi costituzionali concernenti lo statuto speciale per il Trentino - Alto Adige/Südtirol, testo aggiornato al 23 giugno 2026 con la legge costituzionale 18 maggio 2026, n. 2 (Codice provinciale, <em>STATUTO.odt</em>).</div>
+        <div><strong>Nota terminologica:</strong> l’art. 1, comma 1, lett. b) della l. cost. 18 maggio 2026, n. 2 sostituisce le parole «province» e «provincia» con «province autonome» e «provincia autonoma» quando si riferiscono all’ente provincia autonoma (restano riferimenti al territorio nelle disposizioni elencate nelle note al testo, tra cui gli artt. 25, c. 2 e 48 bis, c. 1).</div>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    const organData = {
+      cr: {
+        level: `Livello regionale`,
+        articles: `Artt. 25–35, 84`,
+        title: `Consiglio regionale`,
+        summary: `Organo legislativo della Regione Trentino-Alto Adige/Südtirol, privo di elezione propria: è composto dai 35 consiglieri provinciali di Trento e dai 35 di Bolzano.`,
+        facts: [
+          `<strong>Composizione e durata:</strong> 70 membri in carica 5 anni; rappresenta l’intera regione senza vincolo di mandato, con insindacabilità per opinioni e voti espressi (art. 28).`,
+          `<strong>Sede e sessioni:</strong> attività ripartita in due sessioni di eguale durata tenute alternativamente a Trento e a Bolzano, più eventuali sessioni straordinarie per ladini, mocheni e cimbri (art. 27).`,
+          `<strong>Presidenza a rotazione:</strong> presidente e 2 vice presidenti restano in carica 30 mesi; nei primi 30 mesi il presidente è del gruppo italiano, nei secondi 30 del gruppo tedesco (o ladino con assenso della maggioranza del rispettivo gruppo). I vice appartengono a gruppi diversi (art. 30).`,
+          `<strong>Bilancio qualificato:</strong> l’approvazione dei bilanci regionali richiede la maggioranza favorevole dei consiglieri sia di Trento sia di Bolzano (art. 84).`
+        ]
+      },
+      gr: {
+        level: `Livello regionale`,
+        articles: `Artt. 36–39, 44–46`,
+        title: `Giunta regionale`,
+        summary: `Organo esecutivo della Regione, eletto dal Consiglio regionale nel proprio seno a scrutinio segreto e a maggioranza assoluta.`,
+        facts: [
+          `<strong>Composizione:</strong> Presidente della Regione, 2 vice presidenti (uno di lingua italiana e uno di lingua tedesca) e assessori effettivi e supplenti (art. 36).`,
+          `<strong>Equilibrio linguistico e ladini:</strong> rispecchia la consistenza dei gruppi linguistici in Consiglio; al gruppo ladino è garantita la rappresentanza in Giunta anche in deroga alla proporzionale (art. 36).`,
+          `<strong>Funzioni principali:</strong> delibera regolamenti esecutivi delle leggi regionali, amministra il patrimonio e le aziende speciali regionali, adotta atti d’urgenza soggetti a ratifica consiliare (art. 44).`,
+          `<strong>Continuità:</strong> i componenti appartenenti a un Consiglio provinciale disciolto continuano a esercitare l’ufficio fino alle nuove elezioni provinciali (art. 37).`
+        ]
+      },
+      pr: {
+        level: `Livello regionale`,
+        articles: `Artt. 40–43, 55, 98`,
+        title: `Presidente della Regione`,
+        summary: `Rappresenta la Regione, guida la Giunta regionale e cura i rapporti istituzionali con lo Stato e con la Corte costituzionale.`,
+        facts: [
+          `<strong>Consiglio dei ministri:</strong> interviene alle sedute del Consiglio dei ministri quando si trattano questioni riguardanti la Regione (art. 40).`,
+          `<strong>Funzioni delegate e decreti:</strong> dirige le funzioni delegate dallo Stato secondo le istruzioni del Governo (art. 41), ripartisce gli affari tra gli assessori (art. 42) ed emana i regolamenti della Giunta (art. 43).`,
+          `<strong>Promulgazione:</strong> promulga le leggi regionali entro 30 giorni dalla data di approvazione (art. 55, sostituito dalla l. cost. 2/2026).`,
+          `<strong>Ricorsi costituzionali:</strong> su delibera della Giunta impugna leggi statali lesive dello Statuto o della tutela tedesca e ladina (art. 98).`
+        ]
+      },
+      cptn: {
+        level: `Provincia autonoma di Trento`,
+        articles: `Artt. 47–49 bis`,
+        title: `Consiglio provinciale di Trento`,
+        summary: `Assemblea legislativa della Provincia autonoma di Trento, eletta a suffragio universale diretto e segreto insieme a quella di Bolzano.`,
+        facts: [
+          `<strong>Composizione e seggio ladino:</strong> 35 consiglieri in carica 5 anni; 1 seggio è assegnato al territorio dei 7 comuni ladini della Val di Fassa (art. 48, comma 3).`,
+          `<strong>Presidenza:</strong> elegge tra i propri componenti 1 presidente, 1 solo vice presidente e i segretari (art. 48 ter, comma 1).`,
+          `<strong>Forma di governo:</strong> la legge provinciale sulla forma di governo è approvata a maggioranza assoluta del Consiglio (art. 47, comma 2).`,
+          `<strong>Autonomia dallo scioglimento:</strong> un eventuale scioglimento anticipato non coinvolge il Consiglio regionale (art. 49 bis); il consiglio rinnovato scade con quello di Bolzano (art. 48).`
+        ]
+      },
+      gptn: {
+        level: `Provincia autonoma di Trento`,
+        articles: `Artt. 50–51, 54`,
+        title: `Giunta provinciale di Trento`,
+        summary: `Organo esecutivo della Provincia autonoma di Trento, titolare dell’amministrazione provinciale e dei regolamenti esecutivi.`,
+        facts: [
+          `<strong>Struttura:</strong> composta dal Presidente della Provincia, da 1 vice presidente e dagli assessori (art. 50, comma 1).`,
+          `<strong>Funzioni esecutive:</strong> approva regolamenti di esecuzione e nelle materie devolute, gestisce patrimonio e aziende speciali, vigila su comuni, IPAB e consorzi locali (art. 54).`,
+          `<strong>Urgenza e ratifica:</strong> può adottare provvedimenti d’urgenza di competenza consiliare da ratificare nella prima seduta successiva (art. 54, n. 7).`,
+          `<strong>Ordinaria amministrazione:</strong> dopo la scadenza del Consiglio resta in carica per i soli affari di ordinaria amministrazione (art. 51).`
+        ]
+      },
+      pptn: {
+        level: `Provincia autonoma di Trento`,
+        articles: `Artt. 20–22, 50, 52–55, 98`,
+        title: `Presidente della Provincia di Trento`,
+        summary: `Vertice esecutivo e rappresentante della Provincia autonoma di Trento, con attribuzioni normative, amministrative e di pubblica sicurezza.`,
+        facts: [
+          `<strong>Rappresentanza e Governo:</strong> rappresenta la Provincia, ripartisce gli incarichi tra gli assessori e partecipa al Consiglio dei ministri su questioni provinciali (art. 52).`,
+          `<strong>Poteri di sicurezza:</strong> esercita le attribuzioni di autorità di pubblica sicurezza indicate dall’art. 20 (inclusa la gestione della fauna selvatica dal 2026, escluse armi e munizioni) e adotta ordinanze urgenti su più comuni (art. 52).`,
+          `<strong>Promulgazione ed emanazione:</strong> promulga le leggi provinciali entro 30 giorni (art. 55) ed emana con decreto i regolamenti della Giunta (art. 53).`,
+          `<strong>Legame con il Consiglio:</strong> se eletto direttamente, sfiducia, dimissioni o rimozione comportano dimissioni della Giunta e scioglimento del Consiglio (art. 50, comma 4).`
+        ]
+      },
+      cpbz: {
+        level: `Provincia autonoma di Bolzano`,
+        articles: `Artt. 47–49 bis, 56, 84`,
+        title: `Consiglio provinciale di Bolzano`,
+        summary: `Assemblea legislativa della Provincia autonoma di Bolzano, eletta obbligatoriamente con sistema proporzionale a garanzia dei gruppi linguistici.`,
+        facts: [
+          `<strong>Sistema elettorale e durata:</strong> 35 consiglieri eletti per 5 anni con sistema proporzionale; garantita la rappresentanza del gruppo linguistico ladino (artt. 47–48).`,
+          `<strong>Presidenza a rotazione:</strong> elegge il presidente e 2 vice presidenti di gruppi linguistici diversi. Primi 30 mesi presidente tedesco, secondi 30 mesi presidente italiano (o ladino con assenso della maggioranza interessata; art. 48 ter).`,
+          `<strong>Voto per gruppi linguistici:</strong> su richiesta della maggioranza di un gruppo, si vota per gruppi linguistici su proposte ritenute lesive (art. 56) e sui capitoli di bilancio (art. 84).`,
+          `<strong>Legge sull’elezione diretta del Presidente:</strong> eventuale elezione diretta del Presidente richiede la maggioranza dei 2/3 del Consiglio (art. 47, comma 3, riforma 2026).`
+        ]
+      },
+      gpbz: {
+        level: `Provincia autonoma di Bolzano`,
+        articles: `Artt. 50–51, 54`,
+        title: `Giunta provinciale di Bolzano`,
+        summary: `Organo esecutivo provinciale soggetto a rigorosi vincoli di rappresentanza proporzionale dei gruppi linguistici italiano, tedesco e ladino.`,
+        facts: [
+          `<strong>Vice presidenti:</strong> 2 vice presidenti (1 tedesco, 1 italiano) oppure 3 (aggiungendo 1 ladino quando un componente appartiene al gruppo ladino; art. 50, comma 1).`,
+          `<strong>Criterio proporzionale o censimento:</strong> segue la consistenza dei gruppi in Consiglio, ma il Consiglio può deliberare a maggioranza assoluta l’adeguamento all’ultimo censimento linguistico (art. 50, comma 2, riforma 2026).`,
+          `<strong>Assessori esterni e ladini:</strong> esterni eletti con maggioranza dei 2/3 e consenso dei consiglieri di maggioranza del rispettivo gruppo; deroga proporzionale possibile per il gruppo ladino (art. 50).`,
+          `<strong>Commissari comunali:</strong> in caso di scioglimento di organi comunali, i commissari vanno scelti nel gruppo linguistico di maggioranza nell’ente (art. 54, n. 5).`
+        ]
+      },
+      ppbz: {
+        level: `Provincia autonoma di Bolzano`,
+        articles: `Artt. 20–22, 47, 50, 52–55, 98`,
+        title: `Presidente della Provincia di Bolzano`,
+        summary: `Rappresenta la Provincia autonoma di Bolzano, guida la Giunta e partecipa al Consiglio dei ministri per gli affari provinciali.`,
+        facts: [
+          `<strong>Modalità di elezione:</strong> eleggibile dal Consiglio, oppure a suffragio universale e diretto solo se previsto da legge approvata dai 2/3 del Consiglio (art. 47, comma 3).`,
+          `<strong>Scelta del sostituto:</strong> sceglie quale tra i vice presidenti (italiano, tedesco o ladino) è chiamato a sostituirlo in caso di assenza o impedimento (art. 50, comma 2).`,
+          `<strong>Poteri di sicurezza e normativi:</strong> esercita le funzioni di pubblica sicurezza (art. 20, inclusa fauna selvatica dal 2026 salvo armi), emana i regolamenti (art. 53) e promulga le leggi entro 30 giorni (art. 55).`,
+          `<strong>Tutela delle minoranze:</strong> su delibera della Giunta impugna leggi statali davanti alla Corte costituzionale (art. 98).`
+        ]
+      }
+    };
+
+    const scenariosData = [
+      {
+        articles: `Art. 56 Statuto`,
+        scope: `Consiglio regionale e Consiglio di Bolzano`,
+        title: `Voto per gruppi linguistici e ricorso alla Corte costituzionale`,
+        summary: `Quando una proposta di legge è considerata lesiva della parità dei diritti o delle caratteristiche etniche e culturali di un gruppo linguistico, scatta una doppia tutela consiliare e giurisdizionale.`,
+        steps: [
+          `<strong>Richiesta di voto separato:</strong> la maggioranza dei consiglieri di un gruppo linguistico nel Consiglio regionale o nel Consiglio provinciale di Bolzano può chiedere che si voti per gruppi linguistici.`,
+          `<strong>Condizione per l’impugnazione:</strong> se la richiesta di votazione separata è respinta, oppure se la legge è comunque approvata nonostante il voto contrario dei <strong>2/3</strong> dei componenti del gruppo richiedente, il gruppo può agire in giudizio.`,
+          `<strong>Ricorso entro 30 giorni:</strong> la maggioranza del gruppo linguistico interessato impugna la legge davanti alla Corte costituzionale entro 30 giorni dalla pubblicazione. Il ricorso non ha effetto sospensivo.`
+        ]
+      },
+      {
+        articles: `Art. 84 Statuto`,
+        scope: `Bilanci di Regione e Provincia di Bolzano`,
+        title: `Commissioni paritetiche e lodo arbitrale del TRGA di Bolzano`,
+        summary: `Per i capitoli di spesa discrezionali (escluse entrate, stanziamenti predeterminati per legge e spese normali di funzionamento), il dissenso di un gruppo linguistico attiva una procedura vincolante di conciliazione.`,
+        steps: [
+          `<strong>Commissione consiliare entro 3 giorni:</strong> i capitoli che non ottengono la maggioranza del gruppo italiano o tedesco passano a una commissione paritetica di 4 consiglieri (decisione a maggioranza semplice entro 15 giorni); quelli senza maggioranza ladina passano a una commissione trilingue di 3 consiglieri (decisione all’unanimità entro 15 giorni).`,
+          `<strong>Devoluzione al TRGA:</strong> se la commissione non decide nei 15 giorni, il Presidente del Consiglio trasmette entro 7 giorni gli atti alla sezione autonoma di Bolzano del Tribunale regionale di giustizia amministrativa.`,
+          `<strong>Lodo arbitrale definitivo:</strong> la sezione autonoma del TRGA decide entro 30 giorni con lodo arbitrale non impugnabile né ricorribile davanti alla Corte costituzionale. In Regione occorre inoltre il voto favorevole della maggioranza dei consiglieri di Trento e di Bolzano.`
+        ]
+      },
+      {
+        articles: `Artt. 33, 48 e 49 bis Statuto`,
+        scope: `Consiglio provinciale e Consiglio regionale`,
+        title: `Scioglimento di un Consiglio provinciale senza scioglimento della Regione`,
+        summary: `Lo scioglimento di un Consiglio provinciale è disposto per gravi violazioni costituzionali, sicurezza nazionale o crisi interne, ma preserva la continuità dell’organo regionale.`,
+        steps: [
+          `<strong>Decreto e commissione straordinaria:</strong> in caso di atti contrari alla Costituzione, gravi violazioni di legge o mancata sostituzione di Giunta/Presidente, lo scioglimento avviene con decreto motivato del Presidente della Repubblica (previa delibera CdM, sentita la commissione bicamerale), con nomina di una commissione di 3 membri che indice nuove elezioni entro 3 mesi.`,
+          `<strong>Continuità del Consiglio regionale:</strong> lo scioglimento di un Consiglio provinciale <strong>non</strong> comporta lo scioglimento del Consiglio regionale; i consiglieri del Consiglio disciolto restano consiglieri regionali fino alle elezioni provinciali (art. 49 bis, comma 6).`,
+          `<strong>Durata allineata:</strong> il Consiglio provinciale rinnovato anticipatamente resta in carica soltanto fino alla scadenza del quinquennio dell’altro Consiglio provinciale (art. 48, comma 1).`
+        ]
+      },
+      {
+        articles: `Artt. 47, comma 2 e 50, comma 4`,
+        scope: `Forma di governo provinciale`,
+        title: `Effetto simultaneo su Giunta e Consiglio (“simul stabunt, simul cadent”)`,
+        summary: `Quando il Presidente della Provincia è eletto a suffragio universale e diretto, la stabilità dell’intero esecutivo e dell’assemblea è legata alla permanenza in carica del Presidente.`,
+        steps: [
+          `<strong>Dimissioni, sfiducia o rimozione del Presidente:</strong> l’approvazione della mozione motivata di sfiducia, la rimozione o le dimissioni del Presidente eletto direttamente provocano le dimissioni della Giunta e lo scioglimento del Consiglio provinciale (art. 50, comma 4).`,
+          `<strong>Dimissioni della maggioranza consiliare:</strong> parimenti, le dimissioni contestuali della maggioranza dei componenti il Consiglio provocano lo scioglimento del Consiglio e l’elezione contestuale di nuovo Consiglio e Presidente (art. 47, comma 2).`,
+          `<strong>Ipotesi alternativa (elezione consiliare):</strong> se invece il Presidente è eletto dal Consiglio, lo scioglimento avviene quando il Consiglio non riesce a formare una maggioranza entro 90 giorni dalle elezioni o dalle dimissioni del Presidente.`
+        ]
+      },
+      {
+        articles: `Art. 47, commi 3–6 (riforma 2026)`,
+        scope: `Provincia autonoma di Bolzano`,
+        title: `Procedura aggravata per l’elezione diretta del Presidente a Bolzano`,
+        summary: `A differenza di Trento, la legge statutaria di Bolzano è vincolata al sistema proporzionale per il Consiglio e a una maggioranza qualificata per cambiare l’elezione del Presidente.`,
+        steps: [
+          `<strong>Voto consiliare ai 2/3:</strong> l’introduzione dell’elezione a suffragio universale e diretto del Presidente della Provincia di Bolzano richiede l’approvazione della legge provinciale con la maggioranza dei <strong>2/3</strong> dei componenti del Consiglio (art. 47, comma 3).`,
+          `<strong>Eventuale ricorso governativo:</strong> entro 30 giorni dalla pubblicazione, il Governo della Repubblica può promuovere questione di legittimità costituzionale davanti alla Corte costituzionale.`,
+          `<strong>Referendum confermativo con soglia rafforzata:</strong> poiché la legge è approvata a maggioranza dei 2/3, può essere sottoposta a referendum provinciale entro 3 mesi solo se la richiesta è sottoscritta da almeno <strong>1/15</strong> degli aventi diritto al voto (anziché 1/50 o 1/5 dei consiglieri).`
+        ]
+      },
+      {
+        articles: `Artt. 97 e 98 (riforma 2026)`,
+        scope: `Corte costituzionale`,
+        title: `Controllo reciproco sulle leggi e conflitti di attribuzione`,
+        summary: `Regione, Province autonome e Stato dispongono di strumenti diretti davanti alla Corte costituzionale per difendere le competenze statutarie e la tutela delle minoranze.`,
+        steps: [
+          `<strong>Impugnazione di leggi regionali o provinciali (art. 97):</strong> il Governo può impugnare leggi regionali o provinciali per violazione della Costituzione, dello Statuto o della parità tra gruppi linguistici; la legge regionale può essere impugnata anche da uno dei Consigli provinciali; la legge provinciale dal Consiglio regionale o dall’altro Consiglio provinciale.`,
+          `<strong>Impugnazione di leggi statali (art. 98):</strong> il Presidente della Regione o il Presidente della Provincia, previa delibera della rispettiva Giunta, può impugnare leggi e atti aventi valore di legge della Repubblica per violazione dello Statuto o del principio di tutela delle minoranze tedesca e ladina.`,
+          `<strong>Conflitto di attribuzione:</strong> per atti non legislativi dello Stato che invadano la sfera di competenza assegnata dallo Statuto, la Regione o la Provincia interessata ricorre per regolamento di competenza, con invio in copia al Commissario del Governo competente.`
+        ]
+      }
+    ];
+
+    let activeProvCategory = `all`;
+    let activeProvQuery = ``;
+
+    function selectOrgan(key) {
+      const data = organData[key];
+      if (!data) return;
+
+      const svgNodes = document.querySelectorAll('.svg-node');
+      svgNodes.forEach(function (node) {
+        node.classList.remove('is-active');
+      });
+      const activeSvg = document.getElementById(`svg-node-${key}`);
+      if (activeSvg) activeSvg.classList.add('is-active');
+
+      const chips = document.querySelectorAll('.arch-node-buttons .chip-btn');
+      chips.forEach(function (btn) {
+        btn.classList.remove('is-active');
+      });
+      const activeChip = document.getElementById(`chip-${key}`);
+      if (activeChip) activeChip.classList.add('is-active');
+
+      const levelEl = document.getElementById('detail-level');
+      const articlesEl = document.getElementById('detail-articles');
+      const titleEl = document.getElementById('detail-title');
+      const summaryEl = document.getElementById('detail-summary');
+      const factsEl = document.getElementById('detail-facts');
+
+      if (levelEl) levelEl.textContent = data.level;
+      if (articlesEl) articlesEl.textContent = data.articles;
+      if (titleEl) titleEl.textContent = data.title;
+      if (summaryEl) summaryEl.textContent = data.summary;
+      if (factsEl) {
+        factsEl.innerHTML = data.facts.map(function (item) {
+          return `<li>${item}</li>`;
+        }).join('');
+      }
+    }
+
+    function handleSvgKey(evt, key) {
+      if (evt.key === 'Enter' || evt.key === ' ') {
+        evt.preventDefault();
+        selectOrgan(key);
+      }
+    }
+
+    function applyProvinceFilters() {
+      const blocks = document.querySelectorAll('#province-compare-list .compare-block');
+      const query = activeProvQuery.trim().toLowerCase();
+      let visibleCount = 0;
+
+      blocks.forEach(function (block) {
+        const cat = block.getAttribute('data-category') || '';
+        const text = (block.textContent || '').toLowerCase();
+        const matchCat = activeProvCategory === 'all' || cat === activeProvCategory;
+        const matchQuery = query === '' || text.indexOf(query) !== -1;
+
+        if (matchCat && matchQuery) {
+          block.classList.remove('is-hidden');
+          visibleCount += 1;
+        } else {
+          block.classList.add('is-hidden');
+        }
+      });
+
+      const emptyState = document.getElementById('prov-empty-state');
+      if (emptyState) {
+        if (visibleCount === 0) {
+          emptyState.classList.add('is-visible');
+        } else {
+          emptyState.classList.remove('is-visible');
+        }
+      }
+    }
+
+    function setProvinceFilter(cat) {
+      activeProvCategory = cat;
+      const buttons = document.querySelectorAll('.filter-group .chip-btn');
+      buttons.forEach(function (btn) {
+        btn.classList.remove('is-active');
+      });
+      const activeBtn = document.getElementById(`filter-${cat}`);
+      if (activeBtn) activeBtn.classList.add('is-active');
+      applyProvinceFilters();
+    }
+
+    function setProvinceSearch(val) {
+      activeProvQuery = val || ``;
+      applyProvinceFilters();
+    }
+
+    function resetProvinceFilters() {
+      const searchInput = document.getElementById('prov-search');
+      if (searchInput) searchInput.value = ``;
+      activeProvQuery = ``;
+      setProvinceFilter('all');
+    }
+
+    function selectScenario(idx) {
+      const item = scenariosData[idx];
+      if (!item) return;
+
+      const btns = document.querySelectorAll('.scenario-btn');
+      btns.forEach(function (btn) {
+        btn.classList.remove('is-active');
+      });
+      const activeBtn = document.getElementById(`sc-btn-${idx}`);
+      if (activeBtn) activeBtn.classList.add('is-active');
+
+      const articlesEl = document.getElementById('sc-articles');
+      const scopeEl = document.getElementById('sc-scope');
+      const titleEl = document.getElementById('sc-title');
+      const summaryEl = document.getElementById('sc-summary');
+      const stepsEl = document.getElementById('sc-steps');
+
+      if (articlesEl) articlesEl.textContent = item.articles;
+      if (scopeEl) scopeEl.textContent = item.scope;
+      if (titleEl) titleEl.textContent = item.title;
+      if (summaryEl) summaryEl.textContent = item.summary;
+      if (stepsEl) {
+        stepsEl.innerHTML = item.steps.map(function (stepText, i) {
+          const num = i < 9 ? `0${i + 1}` : `${i + 1}`;
+          return `<div class="scenario-step"><span class="step-badge">${num}</span><div>${stepText}</div></div>`;
+        }).join('');
+      }
+    }
+  </script>
+</body>
+</html>
