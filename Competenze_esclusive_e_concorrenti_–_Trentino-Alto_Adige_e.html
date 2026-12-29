@@ -1,0 +1,2988 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Competenze legislative — Statuto speciale del Trentino-Alto Adige/Südtirol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-heavy: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --navy-outline: 1px solid var(--primary);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared semantic & focus tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Derived Charter mixes */
+      --title-kicker: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+      --primary-hover: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+      --secondary-wash: color-mix(in srgb, var(--secondary) 10%, var(--surface-container-low));
+      --tertiary-wash: color-mix(in srgb, var(--tertiary) 10%, var(--surface-container-low));
+      --error-wash: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Full-bleed Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      border-bottom: var(--brass-rule-heavy);
+    }
+
+    .title-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--title-kicker);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .title-band .lede {
+      font-size: var(--body-size);
+      line-height: 1.6;
+      color: var(--title-lede);
+      max-width: 74ch;
+      margin: 0;
+    }
+
+    .title-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--title-kicker);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Main Grid Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section Headers (Charter Brass Section Rule) */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-head-text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-sub {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* KPI Figure Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: left;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+
+    .figure-card:hover {
+      background: var(--surface-container);
+    }
+
+    .figure-card[aria-pressed="true"] {
+      background: var(--primary-container);
+      box-shadow: inset 0 -2px 0 var(--primary);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .figure-main {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(2rem, 1.6rem + 1.2vw, 2.5rem);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-unit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .figure-delta {
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      color: var(--tertiary);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .figure-card[aria-pressed="true"] .figure-delta {
+      color: var(--primary);
+    }
+
+    /* Overview Asymmetric Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel-leaf {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .panel-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Chart SVG Container */
+    .chart-box {
+      width: 100%;
+      min-height: 250px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: transparent;
+      border: none;
+      padding: var(--space-xs) var(--space-sm);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border-radius: var(--rounded);
+      min-height: 36px;
+    }
+    .legend-item:hover {
+      background: var(--surface-container);
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Regime Comparison Table */
+    .regime-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .regime-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+
+    .regime-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    .regime-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+
+    /* Explorer Filter Toolbar */
+    .filter-bar {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .control-input,
+    .control-select {
+      height: 44px;
+      padding: 0 var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .control-select {
+      padding-right: var(--space-lg);
+    }
+
+    .control-input:focus,
+    .control-select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: var(--space-sm);
+      color: var(--on-surface-variant);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .search-wrap .control-input {
+      padding-left: 2.15rem;
+    }
+
+    .toolbar-secondary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      padding: 0 var(--space-xs);
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .result-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: var(--navy-outline);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Main Split Workspace: List + Sticky Inspection Panel */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Entity Columns & Competency Cards */
+    .entity-columns {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .entity-block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--brass-rule);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .entity-block-head h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .entity-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-group {
+      margin-bottom: var(--space-lg);
+    }
+
+    .tier-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+
+    .tier-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .tier-art {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .comp-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .comp-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: none;
+      border-left: 3px solid transparent;
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-sm) var(--space-md);
+      align-items: start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+
+    .comp-item:hover {
+      background: var(--surface-container);
+    }
+
+    .comp-item[aria-selected="true"] {
+      background: var(--primary-container);
+      border-left-color: var(--primary);
+    }
+
+    .comp-item.is-abrogated {
+      opacity: 0.72;
+      background: var(--background);
+    }
+
+    .comp-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .comp-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .comp-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .comp-excerpt {
+      font-size: 0.84375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .comp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Charter Stamp Tags (no pills!) */
+    .stamp {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: transparent;
+      white-space: nowrap;
+    }
+
+    .stamp-navy {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .stamp-green {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .stamp-error {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Analytical Table View */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .data-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+
+    .sort-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+    }
+
+    .data-table tbody tr {
+      border-bottom: var(--hairline);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    .data-table tbody tr[aria-selected="true"] {
+      background: var(--primary-container);
+    }
+
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    /* Detail Inspection Panel (Sticky on Desktop) */
+    .detail-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule-heavy);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      position: sticky;
+      top: var(--space-lg);
+    }
+
+    .detail-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .detail-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .detail-block {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .detail-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .detail-block h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .detail-quote {
+      margin: 0;
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .detail-text {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .detail-note-2026 {
+      background: var(--tertiary-wash);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .juris-list {
+      margin: var(--space-xs) 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.84375rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Reform 2026 & Interpretive Notes Grid */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .reform-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .reform-list li {
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .reform-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .reform-art {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: var(--space-xs);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      padding: var(--space-xl);
+      text-align: left;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .empty-state p {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+      max-width: 55ch;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      font-size: 0.84375rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container Query for KPI / Filter panels */
+    .filter-wrapper { container-type: inline-size; }
+    @container (max-width: 720px) {
+      .filter-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @container (max-width: 440px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Responsive Page Breakpoints */
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .overview-grid,
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .detail-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .comp-item {
+        grid-template-columns: 1fr;
+      }
+      .comp-tags {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-inner">
+      <p class="kicker">Statuto speciale · D.P.R. 31 agosto 1972, n. 670 · Testo aggiornato al 23 giugno 2026</p>
+      <h1>Competenze legislative della Regione e delle Province autonome</h1>
+      <p class="lede">
+        Quadro sistematico delle competenze esclusive (primarie), concorrenti (secondarie) e integrative ripartite tra la
+        <strong>Regione Trentino-Alto Adige/Südtirol</strong> e le <strong>Province autonome di Trento e di Bolzano</strong>,
+        con il dettaglio dei limiti costituzionali, della giurisprudenza richiamata e delle innovazioni introdotte dalla legge costituzionale 18 maggio 2026, n. 2.
+      </p>
+      <div class="title-meta-row">
+        <span>Titolo I, Capi II–IV (Artt. 4–18)</span>
+        <span>·</span>
+        <span>Titolo VI Finanza (Artt. 73, 80)</span>
+        <span>·</span>
+        <span>Riforma L. cost. 18 maggio 2026, n. 2</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SEZIONE 1: SINTESI NUMERICA E ARCHITETTURA DEI LIMITI -->
+    <section aria-labelledby="sec-sintesi">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-kicker">Quadro generale · Artt. 4, 5, 8 e 9 dello Statuto</span>
+          <h2 id="sec-sintesi">Sintesi del riparto legislativo e regime dei limiti</h2>
+        </div>
+        <p class="section-sub">Seleziona una scheda per filtrare direttamente l'esploratore sottostante.</p>
+      </div>
+
+      <div class="kpi-grid" role="group" aria-label="Filtri rapidi per ente e tipologia di competenza">
+        <button type="button" class="figure-card" id="kpi-reg-escl" aria-pressed="false" onclick="toggleKpiFilter('regione', 'esclusiva', this)">
+          <span class="figure-label">Regione · Competenza esclusiva</span>
+          <div class="figure-main">
+            <span class="figure-value">10</span>
+            <span class="figure-unit">materie (Art. 4)</span>
+          </div>
+          <p class="figure-delta">Limiti costituzionali, UE, internazionali e minoranze</p>
+        </button>
+
+        <button type="button" class="figure-card" id="kpi-reg-conc" aria-pressed="false" onclick="toggleKpiFilter('regione', 'concorrente', this)">
+          <span class="figure-label">Regione · Competenza concorrente</span>
+          <div class="figure-main">
+            <span class="figure-value">2</span>
+            <span class="figure-unit">materie attive (Art. 5)</span>
+          </div>
+          <p class="figure-delta">+1 abrogata (n. 1) · Principi fondamentali statali</p>
+        </button>
+
+        <button type="button" class="figure-card" id="kpi-prov-escl" aria-pressed="false" onclick="toggleKpiFilter('province', 'esclusiva', this)">
+          <span class="figure-label">Province autonome · Esclusiva</span>
+          <div class="figure-main">
+            <span class="figure-value">31</span>
+            <span class="figure-unit">materie (Art. 8, nn. 1–29-ter)</span>
+          </div>
+          <p class="figure-delta">Include nuove voci 2026: ambiente/fauna e commercio</p>
+        </button>
+
+        <button type="button" class="figure-card" id="kpi-prov-conc" aria-pressed="false" onclick="toggleKpiFilter('province', 'concorrente', this)">
+          <span class="figure-label">Province autonome · Concorrente</span>
+          <div class="figure-main">
+            <span class="figure-value">10</span>
+            <span class="figure-unit">materie attive (Art. 9)</span>
+          </div>
+          <p class="figure-delta">+1 abrogata (n. 3 commercio passato ad art. 8)</p>
+        </button>
+      </div>
+
+      <div class="overview-grid">
+        <div class="panel-leaf">
+          <h3 class="panel-title">Distribuzione delle materie per ente e grado di potestà</h3>
+          <p class="panel-caption">Numero di materie attive riconosciute dallo Statuto speciale, escluse le voci abrogate. Clicca una voce della legenda per filtrare.</p>
+          <div id="chart-container" class="chart-box" aria-label="Grafico a barre orizzontali delle competenze"></div>
+          <div class="chart-legend" role="group" aria-label="Legenda interattiva tipologia competenza">
+            <button type="button" class="legend-item" id="legend-escl" onclick="quickSetTier('esclusiva')">
+              <span class="swatch" style="background: var(--data-1);" aria-hidden="true"></span>
+              <span class="legend-text">Esclusiva / primaria (41)</span>
+            </button>
+            <button type="button" class="legend-item" id="legend-conc" onclick="quickSetTier('concorrente')">
+              <span class="swatch" style="background: var(--data-2);" aria-hidden="true"></span>
+              <span class="legend-text">Concorrente / secondaria (12)</span>
+            </button>
+            <button type="button" class="legend-item" id="legend-integ" onclick="quickSetTier('integrativa')">
+              <span class="swatch" style="background: var(--data-3);" aria-hidden="true"></span>
+              <span class="legend-text">Integrativa e settoriale (8)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-leaf">
+          <h3 class="panel-title">I tre regimi legislativi e i limiti statutari</h3>
+          <p class="panel-caption">Confronto sintetico dei vincoli applicabili secondo gli artt. 4, 5, 6, 8, 9 e 10.</p>
+          <table class="regime-table">
+            <thead>
+              <tr>
+                <th scope="col">Potestà</th>
+                <th scope="col">Articoli</th>
+                <th scope="col">Limiti alla legislazione</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Esclusiva (primaria)</strong></td>
+                <td class="num-col">Artt. 4, 8</td>
+                <td>Armonia con Costituzione e principi generali dell'ordinamento giuridico della Repubblica; vincoli UE e obblighi internazionali; interessi nazionali (inclusa tutela minoranze linguistiche locali).</td>
+              </tr>
+              <tr>
+                <td><strong>Concorrente (secondaria)</strong></td>
+                <td class="num-col">Artt. 5, 9</td>
+                <td>Tutti i limiti dell'art. 4 e, in aggiunta, il rispetto dei <strong>principi fondamentali stabiliti dalle leggi dello Stato</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Integrativa</strong></td>
+                <td class="num-col">Artt. 6, 10</td>
+                <td>Norme legislative volte a <strong>integrare le disposizioni delle leggi dello Stato</strong> (previdenza/assicurazioni per la Regione; collocamento per le Province).</td>
+              </tr>
+              <tr>
+                <td><strong>Parallelismo &amp; Raccordo</strong></td>
+                <td class="num-col">Artt. 16, 18</td>
+                <td>Potestà amministrative nelle stesse materie legislative (art. 16); delega regionale alle province, obbligatoria per antincendi (art. 18); clausola di maggior favore ex art. 10 l. cost. 3/2001.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 2: ESPLORATORE COMPARATO -->
+    <section aria-labelledby="sec-esploratore">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-kicker">Indice analitico · Consultazione e raffronto</span>
+          <h2 id="sec-esploratore">Esploratore comparato delle competenze statutarie</h2>
+        </div>
+        <p class="section-sub">Filtra per ente, grado di potestà, area tematica o novità della riforma 2026; seleziona una materia per leggerne il testo e la giurisprudenza.</p>
+      </div>
+
+      <div class="filter-wrapper">
+        <div class="filter-bar">
+          <div class="control-group">
+            <label for="filter-entity">Ente titolare</label>
+            <select id="filter-entity" class="control-select" onchange="applyFilters()">
+              <option value="all">Tutti gli enti (Regione e Province)</option>
+              <option value="regione">Regione Trentino-Alto Adige/Südtirol</option>
+              <option value="province">Province autonome di Trento e Bolzano</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="filter-tier">Tipo di competenza</label>
+            <select id="filter-tier" class="control-select" onchange="applyFilters()">
+              <option value="all">Tutte le potestà</option>
+              <option value="esclusiva">Esclusiva / primaria (Artt. 4 e 8)</option>
+              <option value="concorrente">Concorrente / secondaria (Artt. 5 e 9)</option>
+              <option value="integrativa">Integrativa e settoriale (Artt. 6, 7, 10, 13, 17, 73, 80)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="filter-domain">Area tematica</label>
+            <select id="filter-domain" class="control-select" onchange="applyFilters()">
+              <option value="all">Tutte le aree tematiche</option>
+              <option value="istituzioni">Istituzioni, uffici e enti locali</option>
+              <option value="territorio">Territorio, ambiente e infrastrutture</option>
+              <option value="economia">Economia, credito, agricoltura e turismo</option>
+              <option value="cultura">Istruzione, cultura, lingue e sociale</option>
+              <option value="sanita">Sanità, sicurezza e lavoro</option>
+              <option value="finanza">Finanza, tributi ed energia</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="filter-search">Cerca materia o parola chiave</label>
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true"><i data-lucide="search" width="16" height="16"></i></span>
+              <input id="filter-search" type="search" class="control-input" placeholder="Es. sanità, commercio, acque…" oninput="applyFilters()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-secondary">
+        <div class="toolbar-left">
+          <label class="check-label" for="filter-2026">
+            <input type="checkbox" id="filter-2026" onchange="applyFilters()">
+            <span>Solo modifiche o novità L. cost. 2/2026</span>
+          </label>
+          <label class="check-label" for="filter-abrogated">
+            <input type="checkbox" id="filter-abrogated" checked onchange="applyFilters()">
+            <span>Mostra voci abrogate / omissis</span>
+          </label>
+          <span class="result-status" id="result-count">62 voci statutarie visualizzate</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="btn-reset" onclick="resetFilters()" style="display: none;">
+            <i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i>
+            Ripristina filtri
+          </button>
+          <button type="button" class="btn btn-secondary" id="view-cards" aria-pressed="true" onclick="setViewMode('cards')">
+            Confronto per ente
+          </button>
+          <button type="button" class="btn btn-secondary" id="view-table" aria-pressed="false" onclick="setViewMode('table')">
+            Tabella completa
+          </button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div id="explorer-output" aria-live="polite"></div>
+
+        <aside class="detail-panel" id="detail-panel" aria-label="Scheda di approfondimento normativo">
+          <!-- Populated dynamically -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEZIONE 3: RIFORMA 2026 E NOTE INTERPRETATIVE -->
+    <section aria-labelledby="sec-riforma">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="section-kicker">Aggiornamento costituzionale · Testo al 23 giugno 2026</span>
+          <h2 id="sec-riforma">Novità della L. cost. 18 maggio 2026, n. 2 e coordinamento statutario</h2>
+        </div>
+      </div>
+
+      <div class="notes-grid">
+        <div class="panel-leaf">
+          <h3 class="panel-title">Modifiche dirette alle competenze legislative</h3>
+          <p class="panel-caption">Interventi puntuali della legge costituzionale 18 maggio 2026, n. 2 sul riparto tra Stato, Regione e Province autonome.</p>
+          <ul class="reform-list">
+            <li><span class="reform-art">Art. 4 alinea</span> Esplicita il limite dei vincoli derivanti dall'ordinamento dell'Unione europea e degli obblighi internazionali per la potestà esclusiva regionale (e, per rinvio, provinciale).</li>
+            <li><span class="reform-art">Art. 4, n. 1 &amp; Art. 8, n. 1</span> Estendono l'ordinamento degli uffici e del personale alla disciplina del rapporto di lavoro e della relativa contrattazione collettiva.</li>
+            <li><span class="reform-art">Art. 5</span> Riformula il richiamo ai limiti della competenza concorrente regionale nel rispetto di quanto previsto dall'art. 4 e dei principi fondamentali delle leggi dello Stato.</li>
+            <li><span class="reform-art">Art. 8, n. 5</span> Amplia la voce «urbanistica e piani regolatori» in «governo del territorio, ivi compresi urbanistica, edilizia e piani regolatori».</li>
+            <li><span class="reform-art">Art. 8, n. 17</span> Sostituisce i «lavori pubblici» con i «contratti pubblici relativi a lavori, servizi e forniture di interesse provinciale».</li>
+            <li><span class="reform-art">Art. 8, n. 19</span> Estende i servizi pubblici d'interesse provinciale e locale a «assunzione diretta, istituzione, organizzazione, funzionamento e disciplina», inclusa la gestione del ciclo dei rifiuti.</li>
+            <li><span class="reform-art">Art. 8, n. 29-bis</span> Introduce la competenza esclusiva provinciale in «tutela dell'ambiente e dell'ecosistema di interesse provinciale, compresa la gestione della fauna selvatica» (con attribuzioni di pubblica sicurezza ai presidenti ex art. 20, escluse armi e munizioni).</li>
+            <li><span class="reform-art">Art. 8, n. 29-ter &amp; Art. 9, n. 3</span> Il «commercio» è abrogato dall'art. 9 (concorrente) e trasferito all'art. 8, divenendo materia di competenza esclusiva provinciale.</li>
+            <li><span class="reform-art">Art. 12</span> Abrogato l'articolo relativo all'intervento provinciale nelle tariffe elettriche.</li>
+          </ul>
+        </div>
+
+        <div class="panel-leaf">
+          <h3 class="panel-title">Clausole di raccordo e nota terminologica</h3>
+          <p class="panel-caption">Regole interpretative ricavate dalle note ufficiali al testo unico aggiornato.</p>
+          <ul class="reform-list">
+            <li><span class="reform-art">L. cost. 3/2001, art. 10</span> L'attribuzione di competenze legislative alla Regione e alle Province dev'essere riletta alla luce dell'art. 117 Cost., poiché si applicano anche alle autonomie speciali le forme di autonomia più ampie previste dalla riforma del Titolo V.</li>
+            <li><span class="reform-art">L. cost. 2/2026, art. 1, c. 1, lett. b)</span> Le parole «province» e «provincia» nel testo unico sono sostituite da «province autonome» e «provincia autonoma» solo quando si riferiscono all'ente provincia autonoma, richiedendo interpretazione distinta rispetto ai riferimenti al mero territorio (es. art. 1 c. 1, art. 3, art. 8 nn. 2 e 10, art. 10 c. 3, art. 19, art. 25 c. 2, artt. 61–63, artt. 89–93, artt. 100–102) o all'ente provincia assimilabile al diritto comune (art. 16 c. 2; art. 54 c. 1 n. 2).</li>
+            <li><span class="reform-art">Art. 16 &amp; Art. 18</span> Vale il parallelismo tra funzioni legislative e funzioni amministrative; la Regione esercita di norma le proprie funzioni amministrative delegandole alle Province, ai Comuni e ad altri enti locali (delega obbligatoria alle Province per i servizi antincendi).</li>
+            <li><span class="reform-art">Art. 105 &amp; Art. 106</span> Fino a diversa legge regionale o provinciale si applicano le leggi dello Stato; nelle materie trasferite dalla Regione alle Province nel 1971 continuano ad applicarsi le leggi regionali previgenti fino a nuova legge provinciale.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Fonte normativa: Decreto del Presidente della Repubblica 31 agosto 1972, n. 670 — Approvazione del testo unico delle leggi costituzionali concernenti lo statuto speciale per il Trentino-Alto Adige (G.U. 20 novembre 1972, n. 301; testo aggiornato al 23 giugno 2026 con l. cost. 18 maggio 2026, n. 2).</span>
+      <span>Classificazione redatta fedelmente sul testo statutario vigente.</span>
+    </footer>
+
+  </main>
+
+  <script>
+    const COMPETENCIES = [
+      // ================= REGIONE: ESCLUSIVA (ART. 4) =================
+      {
+        id: `reg-art4-1`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 4, n. 1`,
+        artOrder: 4.01,
+        domain: `istituzioni`,
+        domainLabel: `Istituzioni, uffici e enti locali`,
+        title: `Uffici regionali, personale e contrattazione collettiva`,
+        text: `ordinamento degli uffici regionali e del personale ad essi addetto, compresa la disciplina del rapporto di lavoro e della relativa contrattazione collettiva`,
+        limits: `Armonia con la Costituzione e i principi generali dell'ordinamento giuridico della Repubblica; rispetto dei vincoli UE, degli obblighi internazionali e degli interessi nazionali (inclusa la tutela delle minoranze linguistiche locali).`,
+        reform2026: `Modificato dalla l. cost. 18 maggio 2026, n. 2: inclusa espressamente la disciplina del rapporto di lavoro e della relativa contrattazione collettiva; aggiornato l'alinea dell'art. 4 con i vincoli UE e gli obblighi internazionali.`,
+        related: `Art. 16 (potestà amministrative regionali); Art. 44 (attribuzioni della Giunta regionale).`,
+        jurisprudence: [`Sentenza 3 giugno 2022, n. 136`, `Sull'alinea art. 4: 26 giugno 1956, n. 6; 18 maggio 1960, n. 32; 15 giugno 1960, n. 40; 22 dicembre 1961, n. 68; 19 aprile 1962, n. 37; 14 luglio 1971, n. 172; 1 marzo 1972, n. 37; 22 luglio 1976, n. 182; 18 ottobre 1983, n. 312; 15 maggio 1987, n. 167; 28 luglio 1987, n. 289; 28 aprile 1989, n. 242; 16 luglio 1991, n. 349; ord. 23 dicembre 1998, n. 436; 31 maggio 2001, n. 170; 24 luglio 2012, n. 207`],
+        abrogated: false
+      },
+      {
+        id: `reg-art4-2`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 4, n. 2`,
+        artOrder: 4.02,
+        domain: `istituzioni`,
+        domainLabel: `Istituzioni, uffici e enti locali`,
+        title: `Enti para-regionali`,
+        text: `ordinamento degli enti para-regionali`,
+        limits: `Limiti generali dell'art. 4 (Costituzione, principi generali dell'ordinamento, vincoli UE, obblighi internazionali, interessi nazionali).`,
+        reform2026: ``,
+        related: `Art. 64 (competenza statale per enti pubblici operanti anche fuori regione).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `reg-art4-3`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 4, n. 3`,
+        artOrder: 4.03,
+        domain: `istituzioni`,
+        domainLabel: `Istituzioni, uffici e enti locali`,
+        title: `Enti locali e relative circoscrizioni`,
+        text: `ordinamento degli enti locali e delle relative circoscrizioni`,
+        limits: `Limiti generali dell'art. 4; in provincia di Bolzano rispetto della rappresentanza proporzionale dei gruppi linguistici (art. 61) e garanzia per i ladini (art. 62).`,
+        reform2026: ``,
+        related: `Art. 7 (istituzione nuovi comuni e modifica circoscrizioni/denominazioni); Artt. 61–65 (Titolo IV Enti locali); Art. 80 (finanza locale alle Province).`,
+        jurisprudence: [`5 maggio 1959, n. 23`, `10 giugno 1966, n. 60`, `21 maggio 1975, n. 114`, `31 marzo 2006, n. 132`],
+        abrogated: false
+      },
+      {
+        id: `reg-art4-4`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 4, n. 4`,
+        artOrder: 4.04,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Espropriazione per pubblica utilità (opere non statali né provinciali)`,
+        text: `espropriazione per pubblica utilità non riguardante opere a carico prevalente e diretto dello Stato e le materie di competenza provinciale`,
+        limits: `Limiti generali dell'art. 4; esclusione delle opere a carico prevalente/diretto dello Stato e delle materie provinciali (coperte dall'art. 8, n. 22).`,
+        reform2026: ``,
+        related: `Art. 8, n. 22 (espropriazione per tutte le materie di competenza provinciale).`,
+        jurisprudence: [`19 dicembre 1966, n. 118`, `10 febbraio 1969, n. 13`, `29 aprile 1971, n. 92`],
+        abrogated: false
+      },
+      {
+        id: `reg-art4-5`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 4, n. 5`,
+        artOrder: 4.05,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Impianto e tenuta dei libri fondiari`,
+        text: `impianto e tenuta dei libri fondiari`,
+        limits: `Limiti generali dell'art. 4 (regime tavolare).`,
+        reform2026: ``,
+        related: `Art. 16 (esercizio delle corrispondenti potestà amministrative).`,
+        jurisprudence: [`16 giugno 1988, n. 646`],
+        abrogated: false
+      },
+      {
+        id: `reg-art4-6`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 4, n. 6`,
+        artOrder: 4.06,
+        domain: `sanita`,
+        domainLabel: `Sanità, sicurezza e lavoro`,
+        title: `Servizi antincendi`,
+        text: `servizi antincendi`,
+        limits: `Limiti generali dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 18, primo comma: la delega delle funzioni amministrative dalla Regione alle Province è obbligatoria nella materia dei servizi antincendi.`,
+        jurisprudence: [`28 dicembre 1971, n. 208`],
+        abrogated: false
+      },
+      {
+        id: `reg-art4-7`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 4, n. 7`,
+        artOrder: 4.07,
+        domain: `sanita`,
+        domainLabel: `Sanità, sicurezza e lavoro`,
+        title: `Ordinamento degli enti sanitari ed ospedalieri`,
+        text: `ordinamento degli enti sanitari ed ospedalieri`,
+        limits: `Limiti generali dell'art. 4; da coordinare con la competenza concorrente provinciale in «igiene e sanità, ivi compresa l'assistenza sanitaria e ospedaliera» (art. 9, n. 10).`,
+        reform2026: ``,
+        related: `Art. 9, n. 10 (competenza concorrente provinciale su igiene, sanità e assistenza sanitaria/ospedaliera).`,
+        jurisprudence: [`5 novembre 1984, n. 245`, `7 aprile 1987, n. 107`, `25 luglio 1995, n. 373`, `23 febbraio 2007, n. 50`],
+        abrogated: false
+      },
+      {
+        id: `reg-art4-8`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 4, n. 8`,
+        artOrder: 4.08,
+        domain: `economia`,
+        domainLabel: `Economia, credito, agricoltura e turismo`,
+        title: `Ordinamento delle camere di commercio`,
+        text: `ordinamento delle camere di commercio`,
+        limits: `Limiti generali dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 79, comma 3 (coordinamento della finanza pubblica provinciale verso le camere di commercio).`,
+        jurisprudence: [`1 aprile 1982, n. 65`],
+        abrogated: false
+      },
+      {
+        id: `reg-art4-9`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 4, n. 9`,
+        artOrder: 4.09,
+        domain: `economia`,
+        domainLabel: `Economia, credito, agricoltura e turismo`,
+        title: `Sviluppo della cooperazione e vigilanza sulle cooperative`,
+        text: `sviluppo della cooperazione e vigilanza sulle cooperative`,
+        limits: `Limiti generali dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 5, n. 3 (casse rurali e credito a carattere regionale).`,
+        jurisprudence: [`30 dicembre 1958, n. 80`, `1 luglio 1986, n. 166`],
+        abrogated: false
+      },
+      {
+        id: `reg-art4-10`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 4, n. 10`,
+        artOrder: 4.10,
+        domain: `finanza`,
+        domainLabel: `Finanza, tributi ed energia`,
+        title: `Contributi di miglioria per opere pubbliche regionali`,
+        text: `contributi di miglioria in relazione ad opere pubbliche eseguite dagli altri enti pubblici compresi nell'ambito del territorio regionale`,
+        limits: `Limiti generali dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 73 (facoltà di istituire tributi propri).`,
+        jurisprudence: [`6 febbraio 1969, n. 7`],
+        abrogated: false
+      },
+
+      // ================= REGIONE: CONCORRENTE (ART. 5) =================
+      {
+        id: `reg-art5-1`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 5, n. 1`,
+        artOrder: 5.01,
+        domain: `istituzioni`,
+        domainLabel: `Istituzioni, uffici e enti locali`,
+        title: `Voce abrogata (omissis)`,
+        text: `omissis (abrogato)`,
+        limits: `Disposizione abrogata in precedenza.`,
+        reform2026: `Articolo 5 modificato nell'alinea dalla l. cost. 18 maggio 2026, n. 2 (rinvio espresso a quanto previsto dall'art. 4 e ai principi fondamentali stabiliti dalle leggi dello Stato).`,
+        related: ``,
+        jurisprudence: [],
+        abrogated: true
+      },
+      {
+        id: `reg-art5-2`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 5, n. 2`,
+        artOrder: 5.02,
+        domain: `cultura`,
+        domainLabel: `Istruzione, cultura, lingue e sociale`,
+        title: `Ordinamento delle istituzioni pubbliche di assistenza e beneficenza`,
+        text: `ordinamento delle istituzioni pubbliche di assistenza e beneficenza`,
+        limits: `Rispetto di quanto previsto dall'articolo 4 e dei principi fondamentali stabiliti dalle leggi dello Stato.`,
+        reform2026: `L'alinea dell'art. 5 è stato adeguato dalla l. cost. 18 maggio 2026, n. 2 nel richiamo all'articolo 4.`,
+        related: `Art. 8, n. 25 (assistenza e beneficenza pubblica di competenza esclusiva provinciale); Art. 54, n. 5 (vigilanza provinciale sulle IPAB).`,
+        jurisprudence: [`26 giugno 1965, n. 51`],
+        abrogated: false
+      },
+      {
+        id: `reg-art5-3`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 5, n. 3`,
+        artOrder: 5.03,
+        domain: `economia`,
+        domainLabel: `Economia, credito, agricoltura e turismo`,
+        title: `Enti di credito fondiario, agrario, casse di risparmio, casse rurali e aziende di credito regionali`,
+        text: `ordinamento degli enti di credito fondiario e di credito agrario, delle casse di risparmio e delle casse rurali, nonché delle aziende di credito a carattere regionale`,
+        limits: `Rispetto di quanto previsto dall'articolo 4 e dei principi fondamentali stabiliti dalle leggi dello Stato.`,
+        reform2026: `L'alinea dell'art. 5 è stato adeguato dalla l. cost. 18 maggio 2026, n. 2.`,
+        related: `Art. 11 (autorizzazione provinciale all'apertura/trasferimento di sportelli bancari locali e nomina vertici della cassa di risparmio, sentito il Ministero del tesoro).`,
+        jurisprudence: [`Sentenza 9 luglio 1956, n. 16`, `Sentenza 4 maggio 1984, n. 135`, `Sentenza 28 novembre 1990, n. 525`, `Sentenza 8 giugno 1994, n. 224`, `Ordinanza 28 novembre 2002, n. 504`, `Sentenza 20 dicembre 2007, n. 438`],
+        abrogated: false
+      },
+
+      // ================= REGIONE: INTEGRATIVA & ALTRE =================
+      {
+        id: `reg-art6`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `integrativa`,
+        tierLabel: `Integrativa / Altra potestà`,
+        article: `Art. 6`,
+        artOrder: 6.00,
+        domain: `sanita`,
+        domainLabel: `Sanità, sicurezza e lavoro`,
+        title: `Previdenza e assicurazioni sociali (potestà integrativa)`,
+        text: `Nelle materie concernenti la previdenza e le assicurazioni sociali, la regione ha facoltà di emanare norme legislative allo scopo di integrare le disposizioni delle leggi dello Stato, ed ha facoltà di costituire appositi istituti autonomi o agevolarne la istituzione. Le casse mutue malattia possono essere ricostituite dal Consiglio regionale con prestazioni non inferiori a quelle statali.`,
+        limits: `Potestà legislativa integrativa e attuativa delle leggi dello Stato; divieto di prestazioni inferiori a quelle dell'istituto statale per le casse mutue.`,
+        reform2026: ``,
+        related: `Art. 2 (parità di diritti dei cittadini di ogni gruppo linguistico).`,
+        jurisprudence: [`28 dicembre 1970, n. 192`, `11 maggio 1971, n. 95`],
+        abrogated: false
+      },
+      {
+        id: `reg-art7`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `integrativa`,
+        tierLabel: `Integrativa / Altra potestà`,
+        article: `Art. 7`,
+        artOrder: 7.00,
+        domain: `istituzioni`,
+        domainLabel: `Istituzioni, uffici e enti locali`,
+        title: `Istituzione di nuovi comuni e modifica di circoscrizioni e denominazioni`,
+        text: `Con leggi della regione, sentite le popolazioni interessate, possono essere istituiti nuovi comuni e modificate le loro circoscrizioni e denominazioni. Tali modificazioni, qualora influiscano sulla circoscrizione territoriale di uffici statali, non hanno effetto se non due mesi dopo la pubblicazione del provvedimento nel «Bollettino ufficiale» della regione.`,
+        limits: `Obbligo di consultazione delle popolazioni interessate; differimento di due mesi degli effetti se incidono su uffici statali.`,
+        reform2026: ``,
+        related: `Art. 4, n. 3 (ordinamento degli enti locali e delle relative circoscrizioni).`,
+        jurisprudence: [`2 aprile 1964, n. 28`],
+        abrogated: false
+      },
+      {
+        id: `reg-art73`,
+        entity: `regione`,
+        entityLabel: `Regione Trentino-Alto Adige/Südtirol`,
+        tier: `integrativa`,
+        tierLabel: `Integrativa / Altra potestà`,
+        article: `Art. 73, c. 1`,
+        artOrder: 73.01,
+        domain: `finanza`,
+        domainLabel: `Finanza, tributi ed energia`,
+        title: `Tributi propri regionali`,
+        text: `La regione e le province hanno facoltà di istituire con leggi tributi propri in armonia con i principi del sistema tributario dello Stato, nelle materie di rispettiva competenza.`,
+        limits: `Armonia con i principi del sistema tributario dello Stato e collegamento alle materie di rispettiva competenza.`,
+        reform2026: ``,
+        related: `Art. 4, n. 10 (contributi di miglioria); Art. 79 (coordinamento della finanza pubblica).`,
+        jurisprudence: [`6 febbraio 1969, n. 7`, `15 dicembre 2010, n. 357`, `27 maggio 2021, n. 107`],
+        abrogated: false
+      },
+
+      // ================= PROVINCE: ESCLUSIVA (ART. 8) =================
+      {
+        id: `prov-art8-1`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 1`,
+        artOrder: 8.01,
+        domain: `istituzioni`,
+        domainLabel: `Istituzioni, uffici e enti locali`,
+        title: `Uffici provinciali, personale e contrattazione collettiva`,
+        text: `ordinamento degli uffici provinciali e del personale ad essi addetto, compresa la disciplina del rapporto di lavoro e della relativa contrattazione collettiva`,
+        limits: `Entro i limiti indicati dall'art. 4 (Costituzione, principi generali dell'ordinamento giuridico della Repubblica, vincoli UE, obblighi internazionali, interessi nazionali e tutela minoranze linguistiche).`,
+        reform2026: `Modificato dalla l. cost. 18 maggio 2026, n. 2: inserita la disciplina del rapporto di lavoro e della relativa contrattazione collettiva.`,
+        related: `Art. 16 (potestà amministrativa provinciale); Art. 19 (personale amministrativo scolastico a Bolzano).`,
+        jurisprudence: [`28 gennaio 1991, n. 32`, `24 ottobre 2001, n. 340`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-2`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 2`,
+        artOrder: 8.02,
+        domain: `cultura`,
+        domainLabel: `Istruzione, cultura, lingue e sociale`,
+        title: `Toponomastica (con obbligo di bilinguità a Bolzano)`,
+        text: `toponomastica, fermo restando l'obbligo della bilinguità nel territorio della provincia di Bolzano`,
+        limits: `Limiti dell'art. 4 e obbligo costituzionale-statutario della bilinguità nel territorio della provincia di Bolzano.`,
+        reform2026: ``,
+        related: `Art. 101 (uso della toponomastica tedesca accertata con legge provinciale a Bolzano); Art. 102 (rispetto toponomastica ladina, mochena e cimbra in Trentino).`,
+        jurisprudence: [`2 aprile 1964, n. 28`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-3`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 3`,
+        artOrder: 8.03,
+        domain: `cultura`,
+        domainLabel: `Istruzione, cultura, lingue e sociale`,
+        title: `Tutela e conservazione del patrimonio storico, artistico e popolare`,
+        text: `tutela e conservazione del patrimonio storico, artistico e popolare`,
+        limits: `Limiti dell'art. 4; esclusi i beni del patrimonio storico ed artistico di interesse nazionale individuati con norme di attuazione (art. 109).`,
+        reform2026: ``,
+        related: `Art. 109 (esclusione beni di interesse nazionale).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-4`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 4`,
+        artOrder: 8.04,
+        domain: `cultura`,
+        domainLabel: `Istruzione, cultura, lingue e sociale`,
+        title: `Usi e costumi locali, istituzioni e attività culturali (e mezzi radiotelevisivi a Bolzano)`,
+        text: `usi e costumi locali ed istituzioni culturali (biblioteche, accademie, istituti, musei) aventi carattere provinciale; manifestazioni ed attività artistiche, culturali ed educative locali, e, per la Provincia di Bolzano, anche con i mezzi radiotelevisivi, esclusa la facoltà di impiantare stazioni radiotelevisive`,
+        limits: `Limiti dell'art. 4; per la Provincia di Bolzano è esclusa la facoltà di impiantare stazioni radiotelevisive.`,
+        reform2026: ``,
+        related: `Art. 15 (riparto stanziamenti culturali per gruppi linguistici a Bolzano e tutela ladini, mocheni e cimbri a Trento); Art. 102.`,
+        jurisprudence: [`11 luglio 1961, n. 46`, `15 luglio 1985, n. 207`, `14 aprile 1988, n. 450`, `12 febbraio 1996, n. 29`, `15 ottobre 2003, n. 312`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-5`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 5`,
+        artOrder: 8.05,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Governo del territorio (urbanistica, edilizia e piani regolatori)`,
+        text: `governo del territorio, ivi compresi urbanistica, edilizia e piani regolatori`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: `Modificato dalla l. cost. 18 maggio 2026, n. 2: formula aggiornata da «urbanistica e piani regolatori» a «governo del territorio, ivi compresi urbanistica, edilizia e piani regolatori».`,
+        related: `Art. 8, n. 6 (tutela del paesaggio) e n. 10 (edilizia sovvenzionata).`,
+        jurisprudence: [`29 aprile 1971, n. 92`, `27 ottobre 1988, n. 999`, `6 marzo 2025, n. 22`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-6`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 6`,
+        artOrder: 8.06,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Tutela del paesaggio`,
+        text: `tutela del paesaggio`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 8, n. 5 (governo del territorio) e n. 29-bis (tutela dell'ambiente e dell'ecosistema).`,
+        jurisprudence: [`22 luglio 2009, n. 226`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-7`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 7`,
+        artOrder: 8.07,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Usi civici`,
+        text: `usi civici`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 8, n. 8 (comunità familiari e masi chiusi).`,
+        jurisprudence: [`8 giugno 1963, n. 87`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-8`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 8`,
+        artOrder: 8.08,
+        domain: `economia`,
+        domainLabel: `Economia, credito, agricoltura e turismo`,
+        title: `Minime proprietà colturali, «masi chiusi» e comunità familiari`,
+        text: `ordinamento delle minime proprietà colturali, anche agli effetti dell'art. 847 del codice civile; ordinamento dei "masi chiusi" e delle comunità familiari rette da antichi statuti o consuetudini`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 8, n. 7 (usi civici) e n. 21 (agricoltura e foreste).`,
+        jurisprudence: [`25 giugno 1956, n. 4`, `1 marzo 1972, n. 35`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-9`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 9`,
+        artOrder: 8.09,
+        domain: `economia`,
+        domainLabel: `Economia, credito, agricoltura e turismo`,
+        title: `Artigianato`,
+        text: `artigianato`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 8, n. 29 (formazione professionale); Art. 9, n. 8 (incremento produzione industriale).`,
+        jurisprudence: [`14 luglio 1988, n. 796`, `19 dicembre 2006, n. 423`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-10`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 10`,
+        artOrder: 8.10,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Edilizia sovvenzionata da finanziamenti pubblici`,
+        text: `edilizia comunque sovvenzionata, totalmente o parzialmente, da finanziamenti a carattere pubblico, comprese le agevolazioni per la costruzione di case popolari in località colpite da calamità e le attività che enti a carattere extra provinciale, esercitano nelle province con finanziamenti pubblici`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 8, n. 5 (governo del territorio ed edilizia).`,
+        jurisprudence: [`13 novembre 1985, n. 287`, `25 febbraio 1988, n. 217`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-11`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 11`,
+        artOrder: 8.11,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Porti lacuali`,
+        text: `porti lacuali`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 8, n. 18 (trasporti di interesse provinciale).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-12`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 12`,
+        artOrder: 8.12,
+        domain: `economia`,
+        domainLabel: `Economia, credito, agricoltura e turismo`,
+        title: `Fiere e mercati`,
+        text: `fiere e mercati`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 8, n. 29-ter (commercio).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-13`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 13`,
+        artOrder: 8.13,
+        domain: `sanita`,
+        domainLabel: `Sanità, sicurezza e lavoro`,
+        title: `Opere di prevenzione e pronto soccorso per calamità pubbliche`,
+        text: `opere di prevenzione e di pronto soccorso per calamità pubbliche`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 4, n. 6 e Art. 18 (servizi antincendi delegati obbligatoriamente alle Province).`,
+        jurisprudence: [`10 febbraio 1969, n. 13`, `28 dicembre 1971, n. 208`, `15 ottobre 2003, n. 312`, `1 aprile 2011, n. 109`, `11 giugno 2014, n. 169`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-14`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 14`,
+        artOrder: 8.14,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Miniere, acque minerali e termali, cave e torbiere`,
+        text: `miniere, comprese le acque minerali e termali, cave e torbiere`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 67 e Art. 68 (successione provinciale nei beni demaniali e patrimoniali in corrispondenza delle materie).`,
+        jurisprudence: [`12 maggio 1988, n. 532`, `27 dicembre 1991, n. 482`, `7 aprile 2011, n. 112`, `20 giugno 2013, n. 145`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-15`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 15`,
+        artOrder: 8.15,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Caccia e pesca`,
+        text: `caccia e pesca`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 8, n. 29-bis (tutela ambiente/ecosistema e gestione fauna selvatica); Art. 20 (poteri di pubblica sicurezza su fauna selvatica).`,
+        jurisprudence: [`25 novembre 2008, n. 387`, `21 aprile 2011, n. 151`, `12 dicembre 2012, n. 278`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-16`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 16`,
+        artOrder: 8.16,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Alpicoltura e parchi per la protezione della flora e della fauna`,
+        text: `alpicoltura e parchi per la protezione della flora e della fauna`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 8, n. 29-bis (tutela ambiente, ecosistema e fauna selvatica).`,
+        jurisprudence: [`14 novembre 2007, n. 378`, `1 agosto 2008, n. 329`, `25 novembre 2008, n. 387`, `21 aprile 2011, n. 151`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-17`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 17`,
+        artOrder: 8.17,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Viabilità, acquedotti e contratti pubblici (lavori, servizi e forniture)`,
+        text: `viabilità, acquedotti e contratti pubblici relativi a lavori, servizi e forniture di interesse provinciale`,
+        limits: `Limiti dell'art. 4 (compreso il rispetto dei vincoli derivanti dall'ordinamento dell'Unione europea in materia di appalti).`,
+        reform2026: `Modificato dalla l. cost. 18 maggio 2026, n. 2: sostituiti i «lavori pubblici di interesse provinciale» con i «contratti pubblici relativi a lavori, servizi e forniture di interesse provinciale».`,
+        related: `Art. 68 (successione nei beni demaniali di competenza).`,
+        jurisprudence: [`19 dicembre 1966, n. 118`, `19 maggio 1988, n. 555`, `29 dicembre 2004, n. 428`, `12 febbraio 2010, n. 45`, `12 luglio 2013, n. 187`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-18`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 18`,
+        artOrder: 8.18,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Comunicazioni, trasporti di interesse provinciale e impianti di funivia`,
+        text: `comunicazioni e trasporti di interesse provinciale, compresi la regolamentazione tecnica e l'esercizio degli impianti di funivia`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 14, primo comma (parere obbligatorio provinciale per concessioni di linee attraversanti il territorio); Art. 45 (consultazione Giunta regionale per servizi nazionali).`,
+        jurisprudence: [`15 luglio 1985, n. 207`, `14 aprile 1988, n. 449`, `26 febbraio 1998, n. 30`, `13 ottobre 2006, n. 327`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-19`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 19`,
+        artOrder: 8.19,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Servizi pubblici d'interesse provinciale/locale e gestione del ciclo dei rifiuti`,
+        text: `assunzione diretta, istituzione, organizzazione, funzionamento e disciplina di servizi pubblici d'interesse provinciale e locale, ivi compresa la gestione del ciclo dei rifiuti`,
+        limits: `Limiti dell'art. 4 (inclusi i vincoli UE e i principi generali dell'ordinamento).`,
+        reform2026: `Modificato dalla l. cost. 18 maggio 2026, n. 2: ampliata la formula a «istituzione, organizzazione, funzionamento e disciplina di servizi pubblici d'interesse provinciale e locale, ivi compresa la gestione del ciclo dei rifiuti».`,
+        related: `Art. 13, comma 7 (consultazione provinciale su atti ARERA per il sistema idrico); Art. 54, n. 4 (controllo su aziende speciali).`,
+        jurisprudence: [`15 luglio 1985, n. 207`, `28 gennaio 1991, n. 32`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-20`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 20`,
+        artOrder: 8.20,
+        domain: `economia`,
+        domainLabel: `Economia, credito, agricoltura e turismo`,
+        title: `Turismo, industria alberghiera, guide, portatori alpini e maestri di sci`,
+        text: `turismo e industria alberghiera, compresi le guide, i portatori alpini, i maestri e le scuole di sci`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 72 (facoltà delle province di stabilire imposte e tasse sul turismo).`,
+        jurisprudence: [`15 luglio 1986, n. 195`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-21`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 21`,
+        artOrder: 8.21,
+        domain: `economia`,
+        domainLabel: `Economia, credito, agricoltura e turismo`,
+        title: `Agricoltura, foreste, corpo forestale, zootecnia, ittica e bonifica`,
+        text: `agricoltura, foreste e corpo forestale, patrimonio zootecnico ed ittico, istituti fitopatologici, consorzi agrari e stazioni agrarie sperimentali, servizi antigrandine, bonifica`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 8, n. 8 (masi chiusi e minime proprietà colturali) e n. 16 (alpicoltura).`,
+        jurisprudence: [`3 dicembre 1987, n. 433`, `25 marzo 1992, n. 123`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-22`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 22`,
+        artOrder: 8.22,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Espropriazione per pubblica utilità (materie provinciali)`,
+        text: `espropriazione per pubblica utilità per tutte le materie di competenza provinciale`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 4, n. 4 (espropriazione di competenza regionale per materie non statali né provinciali).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-23`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 23`,
+        artOrder: 8.23,
+        domain: `sanita`,
+        domainLabel: `Sanità, sicurezza e lavoro`,
+        title: `Commissioni per l'assistenza e l'orientamento dei lavoratori nel collocamento`,
+        text: `costituzione e funzionamento di commissioni comunali e provinciali per l'assistenza e l'orientamento dei lavoratori nel collocamento`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 9, n. 5 (commissioni di controllo sul collocamento); Art. 10 (collocamento e avviamento al lavoro).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-24`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 24`,
+        artOrder: 8.24,
+        domain: `finanza`,
+        domainLabel: `Finanza, tributi ed energia`,
+        title: `Opere idrauliche (3ª, 4ª, 5ª cat.) e piccole/medie derivazioni idroelettriche`,
+        text: `opere idrauliche della terza, quarta e quinta categoria; piccole e medie derivazioni a scopo idroelettrico`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 9, n. 9 (utilizzazione acque pubbliche); Art. 13 (grandi derivazioni idroelettriche); Art. 14 (parere su opere idrauliche di 1ª e 2ª categoria e piano annuale di coordinamento).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-25`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 25`,
+        artOrder: 8.25,
+        domain: `cultura`,
+        domainLabel: `Istruzione, cultura, lingue e sociale`,
+        title: `Assistenza e beneficenza pubblica`,
+        text: `assistenza e beneficenza pubblica`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 5, n. 2 (ordinamento delle IPAB di competenza concorrente regionale); Art. 15, c. 2 (riparto stanziamenti sociali a Bolzano per consistenza e bisogno dei gruppi linguistici).`,
+        jurisprudence: [`9 maggio 1985, n. 139`, `18 marzo 2005, n. 106`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-26`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 26`,
+        artOrder: 8.26,
+        domain: `cultura`,
+        domainLabel: `Istruzione, cultura, lingue e sociale`,
+        title: `Scuola materna`,
+        text: `scuola materna`,
+        limits: `Limiti dell'art. 4 e garanzie linguistiche dell'art. 19 in provincia di Bolzano.`,
+        reform2026: ``,
+        related: `Art. 19 (insegnamento in lingua materna italiana, tedesca e uso del ladino nelle scuole materne).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-27`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 27`,
+        artOrder: 8.27,
+        domain: `cultura`,
+        domainLabel: `Istruzione, cultura, lingue e sociale`,
+        title: `Assistenza scolastica`,
+        text: `assistenza scolastica per i settori di istruzione in cui le province hanno competenza legislativa`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 8, n. 26 (scuola materna); Art. 9, n. 2 (istruzione elementare e secondaria); Art. 113 (borse universitarie a Bolzano).`,
+        jurisprudence: [`23 luglio 1974, n. 250`, `26 febbraio 1998, n. 30`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-28`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 28`,
+        artOrder: 8.28,
+        domain: `cultura`,
+        domainLabel: `Istruzione, cultura, lingue e sociale`,
+        title: `Edilizia scolastica`,
+        text: `edilizia scolastica`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 15, primo comma (intesa con la provincia per impiego fondi statali di piani straordinari di edilizia scolastica).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-29`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 29`,
+        artOrder: 8.29,
+        domain: `cultura`,
+        domainLabel: `Istruzione, cultura, lingue e sociale`,
+        title: `Addestramento e formazione professionale`,
+        text: `addestramento e formazione professionale`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: ``,
+        related: `Art. 9, n. 4 (apprendistato e qualifiche dei lavoratori).`,
+        jurisprudence: [`28 dicembre 1970, n. 192`, `15 luglio 1993, n. 316`, `14 luglio 2009, n. 213`, `26 maggio 2017, n. 126`],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-29bis`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 29-bis`,
+        artOrder: 8.295,
+        domain: `territorio`,
+        domainLabel: `Territorio, ambiente e infrastrutture`,
+        title: `Tutela dell'ambiente, dell'ecosistema e gestione della fauna selvatica`,
+        text: `tutela dell'ambiente e dell'ecosistema di interesse provinciale, compresa la gestione della fauna selvatica`,
+        limits: `Limiti dell'art. 4 (incluse le norme UE e gli obblighi internazionali in materia ambientale).`,
+        reform2026: `Nuova voce introdotta dalla l. cost. 18 maggio 2026, n. 2. Contestualmente l'art. 20, comma 1 conferisce ai Presidenti delle Province autonome le attribuzioni di pubblica sicurezza in materia di fauna selvatica (escluse armi, munizioni e connesse attività autorizzatorie e sanzionatorie).`,
+        related: `Art. 8, n. 15 (caccia e pesca) e n. 16 (parchi flora e fauna); Art. 20, comma 1 (pubblica sicurezza fauna selvatica).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `prov-art8-29ter`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `esclusiva`,
+        tierLabel: `Esclusiva (primaria)`,
+        article: `Art. 8, n. 29-ter`,
+        artOrder: 8.298,
+        domain: `economia`,
+        domainLabel: `Economia, credito, agricoltura e turismo`,
+        title: `Commercio (trasferito da competenza concorrente a esclusiva)`,
+        text: `commercio`,
+        limits: `Limiti dell'art. 4.`,
+        reform2026: `Trasferito dall'art. 9, n. 3 (competenza concorrente) all'art. 8, n. 29-ter (competenza esclusiva) dalla l. cost. 18 maggio 2026, n. 2.`,
+        related: `Art. 8, n. 12 (fiere e mercati); Art. 9, n. 3 (abrogato).`,
+        jurisprudence: [`Sul previgente art. 9, n. 3: 19 febbraio 1965, n. 8; 19 dicembre 2024, n. 210`],
+        abrogated: false
+      },
+
+      // ================= PROVINCE: CONCORRENTE (ART. 9) =================
+      {
+        id: `prov-art9-1`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 9, n. 1`,
+        artOrder: 9.01,
+        domain: `sanita`,
+        domainLabel: `Sanità, sicurezza e lavoro`,
+        title: `Polizia locale urbana e rurale`,
+        text: `polizia locale urbana e rurale`,
+        limits: `Limiti indicati dall'art. 5 (rispetto di quanto previsto dall'art. 4 e dei principi fondamentali stabiliti dalle leggi dello Stato).`,
+        reform2026: ``,
+        related: `Art. 20 e Art. 22 (impiego della polizia locale urbana e rurale da parte dei presidenti delle province).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `prov-art9-2`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 9, n. 2`,
+        artOrder: 9.02,
+        domain: `cultura`,
+        domainLabel: `Istruzione, cultura, lingue e sociale`,
+        title: `Istruzione elementare e secondaria`,
+        text: `istruzione elementare e secondaria (media, classica, scientifica, magistrale, tecnica, professionale e artistica)`,
+        limits: `Limiti dell'art. 5 (art. 4 + principi fondamentali delle leggi dello Stato); disciplina specifica linguistica in provincia di Bolzano ex art. 19 e garanzie per ladino, mocheno e cimbro in Trentino ex art. 102.`,
+        reform2026: ``,
+        related: `Art. 8, nn. 26–28 (scuola materna, assistenza ed edilizia scolastica); Art. 19 (ordinamento scolastico bilingue/paritetico a Bolzano); Art. 102 (tutela lingue nelle scuole trentine).`,
+        jurisprudence: [`30 maggio 1991, n. 232`, `14 luglio 2009, n. 213`, `17 novembre 2010, n. 328`],
+        abrogated: false
+      },
+      {
+        id: `prov-art9-3`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 9, n. 3`,
+        artOrder: 9.03,
+        domain: `economia`,
+        domainLabel: `Economia, credito, agricoltura e turismo`,
+        title: `Commercio — abrogato e promosso ad Art. 8, n. 29-ter`,
+        text: `omissis (abrogato)`,
+        limits: `Voce abrogata dalla l. cost. 18 maggio 2026, n. 2; la materia «commercio» è ora compresa nella competenza esclusiva provinciale (art. 8, n. 29-ter).`,
+        reform2026: `Abrogato in art. 9 e contestualmente inserito nell'art. 8, n. 29-ter dalla l. cost. 18 maggio 2026, n. 2.`,
+        related: `Art. 8, n. 29-ter (commercio in competenza esclusiva).`,
+        jurisprudence: [`Sul previgente n. 3: 19 febbraio 1965, n. 8; 19 dicembre 2024, n. 210`],
+        abrogated: true
+      },
+      {
+        id: `prov-art9-4`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 9, n. 4`,
+        artOrder: 9.04,
+        domain: `sanita`,
+        domainLabel: `Sanità, sicurezza e lavoro`,
+        title: `Apprendistato, libretti di lavoro, categorie e qualifiche dei lavoratori`,
+        text: `apprendistato; libretti di lavoro; categorie e qualifiche dei lavoratori`,
+        limits: `Limiti dell'art. 5 (art. 4 + principi fondamentali delle leggi dello Stato).`,
+        reform2026: ``,
+        related: `Art. 8, n. 29 (addestramento e formazione professionale); Art. 10 (collocamento).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `prov-art9-5`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 9, n. 5`,
+        artOrder: 9.05,
+        domain: `sanita`,
+        domainLabel: `Sanità, sicurezza e lavoro`,
+        title: `Commissioni comunali e provinciali di controllo sul collocamento`,
+        text: `costituzione e funzionamento di commissioni comunali e provinciali di controllo sul collocamento`,
+        limits: `Limiti dell'art. 5.`,
+        reform2026: ``,
+        related: `Art. 8, n. 23 (commissioni di assistenza/orientamento); Art. 10 (potestà integrativa in materia di collocamento).`,
+        jurisprudence: [],
+        abrogated: false
+      },
+      {
+        id: `prov-art9-6`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 9, n. 6`,
+        artOrder: 9.06,
+        domain: `sanita`,
+        domainLabel: `Sanità, sicurezza e lavoro`,
+        title: `Spettacoli pubblici per quanto attiene alla pubblica sicurezza`,
+        text: `spettacoli pubblici per quanto attiene alla pubblica sicurezza`,
+        limits: `Limiti dell'art. 5.`,
+        reform2026: ``,
+        related: `Art. 20 (attribuzioni di pubblica sicurezza dei presidenti delle province).`,
+        jurisprudence: [`10 marzo 1988, n. 277`, `26 febbraio 2010, n. 72`],
+        abrogated: false
+      },
+      {
+        id: `prov-art9-7`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 9, n. 7`,
+        artOrder: 9.07,
+        domain: `sanita`,
+        domainLabel: `Sanità, sicurezza e lavoro`,
+        title: `Esercizi pubblici (con riserve statali di pubblica sicurezza)`,
+        text: `esercizi pubblici, fermi restando i requisiti soggettivi richiesti dalle leggi dello Stato per ottenere le licenze, i poteri di vigilanza dello Stato, ai fini della pubblica sicurezza, la facoltà del Ministero dell'interno di annullare d'ufficio, ai sensi della legislazione statale, i provvedimenti adottati nella materia, anche se definitivi. La disciplina dei ricorsi ordinari avverso i provvedimenti stessi è attuata nell'ambito dell'autonomia provinciale`,
+        limits: `Limiti dell'art. 5 + riserve statali sui requisiti soggettivi, vigilanza di pubblica sicurezza e potere di annullamento d'ufficio del Ministero dell'interno.`,
+        reform2026: ``,
+        related: `Art. 20 (competenze dei presidenti su esercizi pubblici); Art. 21 (parere su provvedimenti statali di ordine pubblico).`,
+        jurisprudence: [`22 giugno 2006, n. 237`, `26 febbraio 2010, n. 72`],
+        abrogated: false
+      },
+      {
+        id: `prov-art9-8`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 9, n. 8`,
+        artOrder: 9.08,
+        domain: `economia`,
+        domainLabel: `Economia, credito, agricoltura e turismo`,
+        title: `Incremento della produzione industriale`,
+        text: `incremento della produzione industriale`,
+        limits: `Limiti dell'art. 5.`,
+        reform2026: ``,
+        related: `Art. 15, primo comma (quote statali per l'incremento delle attività industriali utilizzate d'intesa con la provincia).`,
+        jurisprudence: [`14 luglio 1988, n. 796`],
+        abrogated: false
+      },
+      {
+        id: `prov-art9-9`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 9, n. 9`,
+        artOrder: 9.09,
+        domain: `finanza`,
+        domainLabel: `Finanza, tributi ed energia`,
+        title: `Utilizzazione delle acque pubbliche (escluse le grandi derivazioni ex Art. 13)`,
+        text: `utilizzazione delle acque pubbliche, escluse le grandi derivazioni a scopo idroelettrico in quanto disciplinate dall'articolo 13`,
+        limits: `Limiti dell'art. 5; le grandi derivazioni idroelettriche seguono la disciplina specifica dell'articolo 13.`,
+        reform2026: ``,
+        related: `Art. 8, n. 24 (piccole e medie derivazioni idroelettriche); Art. 13 (grandi derivazioni idroelettriche); Art. 14 (piano generale d'intesa Stato-Provincia).`,
+        jurisprudence: [`31 marzo 1961, n. 20`, `7 giugno 1962, n. 46`, `7 marzo 1964, n. 13`, `30 settembre 1987, n. 302`, `20 dicembre 2002, n. 533`, `1 aprile 2011, n. 109`, `31 maggio 2013, n. 114`, `11 giugno 2014, n. 169`],
+        abrogated: false
+      },
+      {
+        id: `prov-art9-10`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 9, n. 10`,
+        artOrder: 9.10,
+        domain: `sanita`,
+        domainLabel: `Sanità, sicurezza e lavoro`,
+        title: `Igiene e sanità, compresa l'assistenza sanitaria e ospedaliera`,
+        text: `igiene e sanità, ivi compresa l'assistenza sanitaria e ospedaliera`,
+        limits: `Limiti dell'art. 5 (art. 4 + principi fondamentali delle leggi dello Stato).`,
+        reform2026: ``,
+        related: `Art. 4, n. 7 (ordinamento enti sanitari ed ospedalieri alla Regione); Art. 79, c. 3 (aziende sanitarie nel sistema territoriale integrato).`,
+        jurisprudence: [`26 giugno 1965, n. 51`, `22 dicembre 1977, n. 154`, `17 marzo 1988, n. 305`, `17 marzo 1988, n. 306`, `23 giugno 1988, n. 699`, `16 febbraio 2006, n. 59`, `13 giugno 2006, n. 222`, `28 dicembre 2006, n. 449`, `23 febbraio 2007, n. 50`, `16 marzo 2007, n. 80`, `14 marzo 2008, n. 62`, `14 novembre 2008, n. 371`, `26 maggio 2017, n. 126`],
+        abrogated: false
+      },
+      {
+        id: `prov-art9-11`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `concorrente`,
+        tierLabel: `Concorrente (secondaria)`,
+        article: `Art. 9, n. 11`,
+        artOrder: 9.11,
+        domain: `cultura`,
+        domainLabel: `Istruzione, cultura, lingue e sociale`,
+        title: `Attività sportive e ricreative con relativi impianti ed attrezzature`,
+        text: `attività sportive e ricreative con i relativi impianti ed attrezzature`,
+        limits: `Limiti dell'art. 5.`,
+        reform2026: ``,
+        related: ``,
+        jurisprudence: [],
+        abrogated: false
+      },
+
+      // ================= PROVINCE: INTEGRATIVE, SETTORIALI & ABROGATA ART. 12 =================
+      {
+        id: `prov-art10`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `integrativa`,
+        tierLabel: `Integrativa / Altra potestà`,
+        article: `Art. 10`,
+        artOrder: 10.00,
+        domain: `sanita`,
+        domainLabel: `Sanità, sicurezza e lavoro`,
+        title: `Collocamento e avviamento al lavoro (potestà integrativa)`,
+        text: `Allo scopo di integrare le disposizioni delle leggi dello Stato, le province hanno la potestà di emanare norme legislative nella materia del collocamento e avviamento al lavoro, con facoltà di avvalersi degli uffici periferici del Ministero del lavoro. I cittadini residenti nella provincia di Bolzano hanno diritto alla precedenza nel collocamento nel territorio della provincia stessa.`,
+        limits: `Potestà legislativa integrativa delle leggi statali; divieto di distinzione per gruppo linguistico o anzianità di residenza nella precedenza a Bolzano.`,
+        reform2026: ``,
+        related: `Art. 8, n. 23 e Art. 9, n. 5 (commissioni sul collocamento).`,
+        jurisprudence: [`6 febbraio 1991, n. 48`],
+        abrogated: false
+      },
+      {
+        id: `prov-art12`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `integrativa`,
+        tierLabel: `Integrativa / Altra potestà`,
+        article: `Art. 12`,
+        artOrder: 12.00,
+        domain: `finanza`,
+        domainLabel: `Finanza, tributi ed energia`,
+        title: `Articolo abrogato (tariffe elettriche)`,
+        text: `omissis (abrogato)`,
+        limits: `Articolo abrogato dalla l. cost. 18 maggio 2026, n. 2.`,
+        reform2026: `Abrogato integralmente dall'art. 1 della l. cost. 18 maggio 2026, n. 2.`,
+        related: `Art. 13 (grandi derivazioni idroelettriche).`,
+        jurisprudence: [`Sul testo previgente: 31 marzo 1961, n. 20; 1 aprile 1985, n. 94; 22 maggio 1987, n. 182; 27 dicembre 1991, n. 482`],
+        abrogated: true
+      },
+      {
+        id: `prov-art13`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `integrativa`,
+        tierLabel: `Integrativa / Altra potestà`,
+        article: `Art. 13`,
+        artOrder: 13.00,
+        domain: `finanza`,
+        domainLabel: `Finanza, tributi ed energia`,
+        title: `Grandi derivazioni d'acqua a scopo idroelettrico (disciplina settoriale speciale)`,
+        text: `Nel rispetto dell'ordinamento dell'Unione europea e degli accordi internazionali, nonché dei princìpi fondamentali dell'ordinamento statale, le province disciplinano con legge provinciale le modalità e le procedure di assegnazione delle concessioni per grandi derivazioni d'acqua a scopo idroelettrico, la durata, i canoni, le compensazioni ambientali e territoriali e i criteri tariffari per l'energia ceduta gratuitamente (220 kWh per kW).`,
+        limits: `Rispetto dell'ordinamento dell'Unione europea, degli accordi internazionali e dei principi fondamentali dell'ordinamento statale.`,
+        reform2026: ``,
+        related: `Art. 8, n. 24 (piccole/medie derivazioni); Art. 9, n. 9 (acque pubbliche); Art. 71 (9/10 del canone statale alle Province); Art. 104 (modificabilità con legge ordinaria su concorde richiesta).`,
+        jurisprudence: [`31 marzo 1961, n. 20`, `7 giugno 1962, n. 46`, `7 marzo 1964, n. 13`, `3 agosto 1976, n. 217`, `22 maggio 1987, n. 182`, `11 febbraio 1988, n. 157`, `27 dicembre 1991, n. 482`, `1 aprile 2014, n. 64`, `10 maggio 2022, n. 117`, `27 luglio 2023, n. 173`],
+        abrogated: false
+      },
+      {
+        id: `prov-art73`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `integrativa`,
+        tierLabel: `Integrativa / Altra potestà`,
+        article: `Art. 73`,
+        artOrder: 73.02,
+        domain: `finanza`,
+        domainLabel: `Finanza, tributi ed energia`,
+        title: `Tributi propri provinciali, tasse automobilistiche e agevolazioni fiscali`,
+        text: `Le province hanno facoltà di istituire con leggi tributi propri in armonia con i principi del sistema tributario dello Stato, nelle materie di rispettiva competenza (comprese le tasse automobilistiche provinciali). Possono altresì modificare aliquote e prevedere esenzioni, detrazioni e deduzioni nei limiti statali sui tributi erariali abilitati e concedere incentivi utilizzabili in compensazione.`,
+        limits: `Armonia con i principi del sistema tributario dello Stato, limiti delle aliquote superiori statali e norme UE sugli aiuti di Stato.`,
+        reform2026: ``,
+        related: `Art. 72 (imposte e tasse sul turismo); Art. 80 (finanza locale).`,
+        jurisprudence: [`6 febbraio 1969, n. 7`, `14 luglio 1986, n. 191`, `2 marzo 1987, n. 62`, `ord. 24 marzo 1988, n. 360`, `15 dicembre 2010, n. 357`, `25 novembre 2011, n. 323`, `12 gennaio 2012, n. 2`, `22 maggio 2017, n. 118`, `27 maggio 2021, n. 107`],
+        abrogated: false
+      },
+      {
+        id: `prov-art80`,
+        entity: `province`,
+        entityLabel: `Province autonome di Trento e di Bolzano`,
+        tier: `integrativa`,
+        tierLabel: `Integrativa / Altra potestà`,
+        article: `Art. 80`,
+        artOrder: 80.00,
+        domain: `finanza`,
+        domainLabel: `Finanza, tributi ed energia`,
+        title: `Finanza locale e tributi locali comunali`,
+        text: `Le province hanno competenza legislativa in materia di finanza locale. Nelle materie di competenza possono istituire nuovi tributi locali e disciplinare i predetti tributi nonché i tributi locali comunali di natura immobiliare istituiti con legge statale, anche in deroga alla medesima legge.`,
+        limits: `Esercitata nel rispetto dell'articolo 4 e dei vincoli derivanti dall'ordinamento dell'Unione europea.`,
+        reform2026: ``,
+        related: `Art. 4, n. 3 (ordinamento enti locali alla Regione); Art. 81 (dotazione finanziaria ai comuni).`,
+        jurisprudence: [`20 dicembre 2002, n. 533`, `3 dicembre 2015, n. 251`],
+        abrogated: false
+      },
+      {
+        id: `comune-art17`,
+        entity: `regione`,
+        entityLabel: `Regione e Province (Art. 17)`,
+        tier: `integrativa`,
+        tierLabel: `Integrativa / Altra potestà`,
+        article: `Art. 17`,
+        artOrder: 17.00,
+        domain: `istituzioni`,
+        domainLabel: `Istituzioni, uffici e enti locali`,
+        title: `Potestà legislativa attribuita con legge dello Stato su materie estranee`,
+        text: `Con legge dello Stato può essere attribuita alla regione e alle province la potestà di emanare norme legislative per servizi relativi a materie estranee alle rispettive competenze previste dal presente statuto.`,
+        limits: `Subordinata a specifica attribuzione con legge dello Stato.`,
+        reform2026: ``,
+        related: `Art. 16 (delega di funzioni amministrative statali con legge ordinaria).`,
+        jurisprudence: [],
+        abrogated: false
+      }
+    ];
+
+    let state = {
+      entity: `all`,
+      tier: `all`,
+      domain: `all`,
+      search: ``,
+      only2026: false,
+      showAbrogated: true,
+      viewMode: `cards`,
+      sortField: `artOrder`,
+      sortDir: `asc`,
+      selectedId: `prov-art8-29bis`
+    };
+
+    function getFilteredItems() {
+      const q = state.search.trim().toLowerCase();
+      return COMPETENCIES.filter(function(item) {
+        if (!state.showAbrogated && item.abrogated) return false;
+        if (state.entity !== `all` && item.entity !== state.entity) return false;
+        if (state.tier !== `all` && item.tier !== state.tier) return false;
+        if (state.domain !== `all` && item.domain !== state.domain) return false;
+        if (state.only2026 && !item.reform2026) return false;
+        if (q) {
+          const hay = (item.article + ` ` + item.title + ` ` + item.text + ` ` + item.domainLabel + ` ` + item.reform2026).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function applyFilters() {
+      const elEntity = document.getElementById(`filter-entity`);
+      const elTier = document.getElementById(`filter-tier`);
+      const elDomain = document.getElementById(`filter-domain`);
+      const elSearch = document.getElementById(`filter-search`);
+      const el2026 = document.getElementById(`filter-2026`);
+      const elAbr = document.getElementById(`filter-abrogated`);
+
+      if (elEntity) state.entity = elEntity.value;
+      if (elTier) state.tier = elTier.value;
+      if (elDomain) state.domain = elDomain.value;
+      if (elSearch) state.search = elSearch.value;
+      if (el2026) state.only2026 = el2026.checked;
+      if (elAbr) state.showAbrogated = elAbr.checked;
+
+      syncKpiPressed();
+      renderAll();
+    }
+
+    function toggleKpiFilter(entity, tier, btn) {
+      const alreadyActive = (state.entity === entity && state.tier === tier);
+      if (alreadyActive) {
+        state.entity = `all`;
+        state.tier = `all`;
+      } else {
+        state.entity = entity;
+        state.tier = tier;
+      }
+      const elEntity = document.getElementById(`filter-entity`);
+      const elTier = document.getElementById(`filter-tier`);
+      if (elEntity) elEntity.value = state.entity;
+      if (elTier) elTier.value = state.tier;
+
+      syncKpiPressed();
+      renderAll();
+    }
+
+    function quickSetTier(tier) {
+      state.tier = (state.tier === tier) ? `all` : tier;
+      state.entity = `all`;
+      const elEntity = document.getElementById(`filter-entity`);
+      const elTier = document.getElementById(`filter-tier`);
+      if (elEntity) elEntity.value = state.entity;
+      if (elTier) elTier.value = state.tier;
+      syncKpiPressed();
+      renderAll();
+    }
+
+    function syncKpiPressed() {
+      const map = [
+        { id: `kpi-reg-escl`, e: `regione`, t: `esclusiva` },
+        { id: `kpi-reg-conc`, e: `regione`, t: `concorrente` },
+        { id: `kpi-prov-escl`, e: `province`, t: `esclusiva` },
+        { id: `kpi-prov-conc`, e: `province`, t: `concorrente` }
+      ];
+      map.forEach(function(m) {
+        const b = document.getElementById(m.id);
+        if (b) {
+          const active = (state.entity === m.e && state.tier === m.t);
+          b.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+      });
+    }
+
+    function resetFilters() {
+      state.entity = `all`;
+      state.tier = `all`;
+      state.domain = `all`;
+      state.search = ``;
+      state.only2026 = false;
+      state.showAbrogated = true;
+
+      const elEntity = document.getElementById(`filter-entity`);
+      const elTier = document.getElementById(`filter-tier`);
+      const elDomain = document.getElementById(`filter-domain`);
+      const elSearch = document.getElementById(`filter-search`);
+      const el2026 = document.getElementById(`filter-2026`);
+      const elAbr = document.getElementById(`filter-abrogated`);
+
+      if (elEntity) elEntity.value = `all`;
+      if (elTier) elTier.value = `all`;
+      if (elDomain) elDomain.value = `all`;
+      if (elSearch) elSearch.value = ``;
+      if (el2026) el2026.checked = false;
+      if (elAbr) elAbr.checked = true;
+
+      syncKpiPressed();
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const bCards = document.getElementById(`view-cards`);
+      const bTable = document.getElementById(`view-table`);
+      if (bCards) bCards.setAttribute(`aria-pressed`, mode === `cards` ? `true` : `false`);
+      if (bTable) bTable.setAttribute(`aria-pressed`, mode === `table` ? `true` : `false`);
+      renderExplorer();
+    }
+
+    function setSort(field) {
+      if (state.sortField === field) {
+        state.sortDir = state.sortDir === `asc` ? `desc` : `asc`;
+      } else {
+        state.sortField = field;
+        state.sortDir = `asc`;
+      }
+      renderExplorer();
+    }
+
+    function selectItem(id) {
+      state.selectedId = id;
+      renderExplorer();
+      renderDetail();
+    }
+
+    function renderOverviewChart() {
+      const container = document.getElementById(`chart-container`);
+      if (!container) return;
+
+      function countActive(entKey, tierKey) {
+        return COMPETENCIES.filter(function(c) {
+          return !c.abrogated && c.entity === entKey && c.tier === tierKey;
+        }).length;
+      }
+
+      const rows = [
+        {
+          label: `Province autonome (TN / BZ)`,
+          escl: countActive(`province`, `esclusiva`),
+          conc: countActive(`province`, `concorrente`),
+          integ: countActive(`province`, `integrativa`),
+          entityKey: `province`
+        },
+        {
+          label: `Regione Trentino-Alto Adige`,
+          escl: countActive(`regione`, `esclusiva`),
+          conc: countActive(`regione`, `concorrente`),
+          integ: countActive(`regione`, `integrativa`),
+          entityKey: `regione`
+        }
+      ];
+
+      const totEscl = rows[0].escl + rows[1].escl;
+      const totConc = rows[0].conc + rows[1].conc;
+      const totInteg = rows[0].integ + rows[1].integ;
+
+      const lEscl = document.querySelector(`#legend-escl .legend-text`);
+      const lConc = document.querySelector(`#legend-conc .legend-text`);
+      const lInteg = document.querySelector(`#legend-integ .legend-text`);
+      if (lEscl) lEscl.textContent = `Esclusiva / primaria (${totEscl})`;
+      if (lConc) lConc.textContent = `Concorrente / secondaria (${totConc})`;
+      if (lInteg) lInteg.textContent = `Integrativa e settoriale (${totInteg})`;
+
+      const maxTotal = 48;
+      const svgW = 540;
+      const svgH = 220;
+      const leftPad = 10;
+      const rightPad = 40;
+      const barW = svgW - leftPad - rightPad;
+
+      let svg = `<svg viewBox="0 0 ${svgW} ${svgH}" width="100%" height="auto" role="img" aria-label="Confronto quantitativo competenze Regione e Province autonome" style="display:block;overflow:visible;">`;
+
+      // Gridlines (0, 10, 20, 30, 40)
+      [0, 10, 20, 30, 40].forEach(function(tick) {
+        const x = leftPad + (tick / maxTotal) * barW;
+        const strokeCol = tick === 0 ? `var(--outline)` : `var(--outline-variant)`;
+        svg += `<line x1="${x}" y1="22" x2="${x}" y2="178" stroke="${strokeCol}" stroke-width="1" />`;
+        svg += `<text x="${x}" y="196" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" style="font-variant-numeric:tabular-nums;">${tick}</text>`;
+      });
+
+      rows.forEach(function(r, idx) {
+        const yBase = idx === 0 ? 44 : 118;
+        const total = r.escl + r.conc + r.integ;
+        const w1 = (r.escl / maxTotal) * barW;
+        const w2 = (r.conc / maxTotal) * barW;
+        const w3 = (r.integ / maxTotal) * barW;
+        const barH = 28;
+
+        svg += `<text x="${leftPad}" y="${yBase - 8}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="600">${r.label}</text>`;
+
+        // Segment 1: Esclusiva
+        svg += `<rect x="${leftPad}" y="${yBase}" width="${w1}" height="${barH}" fill="var(--data-1)" rx="2" role="button" tabindex="0" aria-label="${r.label} — Esclusiva: ${r.escl}" style="cursor:pointer" onclick="toggleKpiFilter('${r.entityKey}','esclusiva',null)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleKpiFilter('${r.entityKey}','esclusiva',null);}"><title>Esclusiva: ${r.escl}</title></rect>`;
+        if (w1 > 28) {
+          svg += `<text x="${leftPad + w1 / 2}" y="${yBase + 18}" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="11" font-weight="600" style="pointer-events:none;font-variant-numeric:tabular-nums;">${r.escl}</text>`;
+        }
+
+        // Segment 2: Concorrente
+        svg += `<rect x="${leftPad + w1}" y="${yBase}" width="${w2}" height="${barH}" fill="var(--data-2)" rx="2" role="button" tabindex="0" aria-label="${r.label} — Concorrente: ${r.conc}" style="cursor:pointer" onclick="toggleKpiFilter('${r.entityKey}','concorrente',null)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleKpiFilter('${r.entityKey}','concorrente',null);}"><title>Concorrente: ${r.conc}</title></rect>`;
+        if (w2 > 22) {
+          svg += `<text x="${leftPad + w1 + w2 / 2}" y="${yBase + 18}" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="11" font-weight="600" style="pointer-events:none;font-variant-numeric:tabular-nums;">${r.conc}</text>`;
+        }
+
+        // Segment 3: Integrativa/settoriale
+        svg += `<rect x="${leftPad + w1 + w2}" y="${yBase}" width="${w3}" height="${barH}" fill="var(--data-3)" rx="2" role="button" tabindex="0" aria-label="${r.label} — Integrativa e settoriale: ${r.integ}" style="cursor:pointer" onclick="toggleKpiFilter('${r.entityKey}','integrativa',null)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleKpiFilter('${r.entityKey}','integrativa',null);}"><title>Integrativa e settoriale: ${r.integ}</title></rect>`;
+        if (w3 > 22) {
+          svg += `<text x="${leftPad + w1 + w2 + w3 / 2}" y="${yBase + 18}" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="11" font-weight="600" style="pointer-events:none;font-variant-numeric:tabular-nums;">${r.integ}</text>`;
+        }
+
+        // Total label at bar end
+        svg += `<text x="${leftPad + w1 + w2 + w3 + 8}" y="${yBase + 18}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="700" style="font-variant-numeric:tabular-nums;">${total}</text>`;
+      });
+
+      svg += `<text x="${leftPad}" y="214" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Voci attive (escluse 3 disposizioni abrogate: art. 5 n. 1, art. 9 n. 3, art. 12)</text>`;
+      svg += `</svg>`;
+
+      container.innerHTML = svg;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function buildItemButton(item) {
+      const selected = item.id === state.selectedId;
+      const tierStampClass = item.tier === `esclusiva` ? `stamp-navy` : (item.tier === `concorrente` ? `stamp` : `stamp-green`);
+      let tagsHtml = `<span class="stamp ${tierStampClass}">${escapeHtml(item.tier === `esclusiva` ? `Esclusiva` : (item.tier === `concorrente` ? `Concorrente` : `Integrativa`))}</span>`;
+      if (item.reform2026) {
+        tagsHtml += `<span class="stamp">2026</span>`;
+      }
+      if (item.abrogated) {
+        tagsHtml += `<span class="stamp stamp-error">Abrogata</span>`;
+      }
+
+      return `
+        <button type="button" class="comp-item ${item.abrogated ? `is-abrogated` : ``}" aria-selected="${selected ? `true` : `false`}" onclick="selectItem('${item.id}')">
+          <span class="comp-ref">${escapeHtml(item.article)}</span>
+          <span class="comp-body">
+            <span class="comp-title">${escapeHtml(item.title)}</span>
+            <span class="comp-excerpt">${escapeHtml(item.text)}</span>
+          </span>
+          <span class="comp-tags">${tagsHtml}</span>
+        </button>
+      `;
+    }
+
+    function renderExplorer() {
+      const out = document.getElementById(`explorer-output`);
+      const countEl = document.getElementById(`result-count`);
+      const resetBtn = document.getElementById(`btn-reset`);
+      if (!out) return;
+
+      const items = getFilteredItems();
+
+      // Update selected item if current selection is filtered out
+      if (items.length > 0 && !items.some(function(i) { return i.id === state.selectedId; })) {
+        state.selectedId = items[0].id;
+      }
+
+      const activeCount = items.filter(function(i) { return !i.abrogated; }).length;
+      if (countEl) {
+        countEl.textContent = `${items.length} voci visualizzate (${activeCount} attive)`;
+      }
+
+      const isFiltered = state.entity !== `all` || state.tier !== `all` || state.domain !== `all` || state.search.trim() !== `` || state.only2026 || !state.showAbrogated;
+      if (resetBtn) {
+        resetBtn.style.display = isFiltered ? `inline-flex` : `none`;
+      }
+
+      if (items.length === 0) {
+        out.innerHTML = `
+          <div class="empty-state">
+            <h3>Nessuna competenza corrisponde ai filtri attivi</h3>
+            <p>Prova a rimuovere la parola chiave o ad ampliare i criteri di ente, potestà o area tematica.</p>
+            <button type="button" class="btn btn-primary" onclick="resetFilters()">Ripristina tutti i filtri</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.viewMode === `table`) {
+        const sorted = items.slice().sort(function(a, b) {
+          let va = a[state.sortField];
+          let vb = b[state.sortField];
+          if (typeof va === `string`) va = va.toLowerCase();
+          if (typeof vb === `string`) vb = vb.toLowerCase();
+          if (va < vb) return state.sortDir === `asc` ? -1 : 1;
+          if (va > vb) return state.sortDir === `asc` ? 1 : -1;
+          return 0;
+        });
+
+        let rowsHtml = sorted.map(function(item) {
+          const sel = item.id === state.selectedId;
+          const jCount = item.jurisprudence ? item.jurisprudence.length : 0;
+          return `
+            <tr aria-selected="${sel ? `true` : `false`}" tabindex="0" onclick="selectItem('${item.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectItem('${item.id}');}">
+              <td><strong>${escapeHtml(item.article)}</strong></td>
+              <td>${escapeHtml(item.entity === `regione` ? (item.article === `Art. 17` ? `Regione e Province` : `Regione`) : `Province autonome`)}</td>
+              <td>${escapeHtml(item.tierLabel)}</td>
+              <td>
+                <div><strong>${escapeHtml(item.title)}</strong></div>
+                <div style="color:var(--on-surface-variant);font-size:0.8125rem;margin-top:2px;">${escapeHtml(item.domainLabel)}</div>
+              </td>
+              <td class="num-col">${jCount}</td>
+              <td>${item.reform2026 ? `<span class="stamp">L. cost. 2/2026</span>` : (item.abrogated ? `<span class="stamp stamp-error">Abrogata</span>` : `—`)}</td>
+            </tr>
+          `;
+        }).join(``);
+
+        out.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col"><button type="button" class="sort-btn" onclick="setSort('artOrder')">Articolo</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" onclick="setSort('entity')">Ente</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" onclick="setSort('tier')">Potestà</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" onclick="setSort('title')">Materia</button></th>
+                  <th scope="col" class="num-col">Sent. Corte cost.</th>
+                  <th scope="col">Stato</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      // Cards view grouped clearly by Entity -> Tier
+      const entities = [
+        { key: `regione`, heading: `Regione Trentino-Alto Adige/Südtirol` },
+        { key: `province`, heading: `Province autonome di Trento e di Bolzano` }
+      ];
+
+      const tiers = [
+        { key: `esclusiva`, label: `Competenza legislativa esclusiva (primaria)`, artNoteReg: `Art. 4 — Limiti costituzionali, principi generali, UE e obblighi internazionali`, artNoteProv: `Art. 8 — Entro i limiti dell'art. 4` },
+        { key: `concorrente`, label: `Competenza legislativa concorrente (secondaria)`, artNoteReg: `Art. 5 — Limiti art. 4 + principi fondamentali leggi statali`, artNoteProv: `Art. 9 — Limiti dell'art. 5` },
+        { key: `integrativa`, label: `Potestà integrative, finanziarie e settoriali`, artNoteReg: `Artt. 6, 7, 17, 73`, artNoteProv: `Artt. 10, 12 (abr.), 13, 73, 80` }
+      ];
+
+      let html = `<div class="entity-columns">`;
+
+      entities.forEach(function(ent) {
+        const entItems = items.filter(function(i) { return i.entity === ent.key; });
+        if (entItems.length === 0) return;
+
+        const entActive = entItems.filter(function(i) { return !i.abrogated; }).length;
+        html += `<div class="entity-block">`;
+        html += `
+          <div class="entity-block-head">
+            <h3>${escapeHtml(ent.heading)}</h3>
+            <span class="entity-count">${entActive} materie attive</span>
+          </div>
+        `;
+
+        tiers.forEach(function(t) {
+          const tItems = entItems.filter(function(i) { return i.tier === t.key; });
+          if (tItems.length === 0) return;
+
+          const artNote = ent.key === `regione` ? t.artNoteReg : t.artNoteProv;
+          html += `
+            <div class="tier-group">
+              <div class="tier-header">
+                <span class="tier-title">${escapeHtml(t.label)}</span>
+                <span class="tier-art">${escapeHtml(artNote)}</span>
+              </div>
+              <div class="comp-list">
+                ${tItems.map(buildItemButton).join(``)}
+              </div>
+            </div>
+          `;
+        });
+
+        html += `</div>`;
+      });
+
+      html += `</div>`;
+      out.innerHTML = html;
+    }
+
+    function renderDetail() {
+      const panel = document.getElementById(`detail-panel`);
+      if (!panel) return;
+
+      const item = COMPETENCIES.find(function(i) { return i.id === state.selectedId; }) || COMPETENCIES[0];
+      if (!item) return;
+
+      let jurisHtml = `<p class="detail-text" style="color:var(--on-surface-variant);">Nessuna sentenza specificamente annotata sotto questo numero nello Statuto.</p>`;
+      if (item.jurisprudence && item.jurisprudence.length > 0) {
+        jurisHtml = `<ul class="juris-list">${item.jurisprudence.map(function(j) { return `<li>${escapeHtml(j)}</li>`; }).join(``)}</ul>`;
+      }
+
+      let reformHtml = ``;
+      if (item.reform2026) {
+        reformHtml = `
+          <div class="detail-block">
+            <h4>Aggiornamento L. cost. 18 maggio 2026, n. 2</h4>
+            <div class="detail-note-2026">${escapeHtml(item.reform2026)}</div>
+          </div>
+        `;
+      }
+
+      let relatedHtml = ``;
+      if (item.related) {
+        relatedHtml = `
+          <div class="detail-block">
+            <h4>Disposizioni statutarie collegate</h4>
+            <p class="detail-text">${escapeHtml(item.related)}</p>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = `
+        <p class="detail-kicker">${escapeHtml(item.entityLabel)} · ${escapeHtml(item.article)}</p>
+        <h3 class="detail-title">${escapeHtml(item.title)}</h3>
+        <div class="detail-badges">
+          <span class="stamp stamp-navy">${escapeHtml(item.tierLabel)}</span>
+          <span class="stamp stamp-green">${escapeHtml(item.domainLabel)}</span>
+          ${item.reform2026 ? `<span class="stamp">Modificata 2026</span>` : ``}
+          ${item.abrogated ? `<span class="stamp stamp-error">Abrogata</span>` : ``}
+        </div>
+
+        <div class="detail-block">
+          <h4>Testo statutario vigente</h4>
+          <blockquote class="detail-quote">«${escapeHtml(item.text)}»</blockquote>
+        </div>
+
+        <div class="detail-block">
+          <h4>Limiti e regime costituzionale</h4>
+          <p class="detail-text">${escapeHtml(item.limits)}</p>
+        </div>
+
+        ${reformHtml}
+        ${relatedHtml}
+
+        <div class="detail-block">
+          <h4>Giurisprudenza della Corte costituzionale richiamata nello Statuto</h4>
+          ${jurisHtml}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderExplorer();
+      renderDetail();
+    }
+
+    // Initialize on load
+    (function init() {
+      renderOverviewChart();
+      renderAll();
+      if (typeof lucide !== `undefined`) {
+        lucide.createIcons();
+      }
+    })();
+  </script>
+</body>
+</html>
